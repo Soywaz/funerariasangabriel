@@ -37,6 +37,7 @@
   var shareModalSubtitleEl = document.getElementById('shareModalSubtitle');
   var activeShareObituary = null;
   var shareTriggerEl = null;
+  var pendingRenderTimer = null;
 
   function normalizeText(value) {
     return String(value || '')
@@ -92,9 +93,10 @@
     }
   }
 
-  function renderRegionTabs(shouldCenterActive) {
-    var prevScroll = regionTabsEl.scrollLeft;
+  function renderRegionTabs(shouldCenterActive, preserveScroll) {
+    var prevScroll = preserveScroll ? regionTabsEl.scrollLeft : 0;
     regionTabsEl.innerHTML = '';
+    var frag = document.createDocumentFragment();
     var activeBtn = null;
 
     regions.forEach(function (region) {
@@ -121,27 +123,31 @@
           state.sede = 'Todas';
         }
         syncRegionToUrl();
-        renderAll({ centerRegion: true });
+        renderAll({ centerRegion: true, preserveScroll: true });
       });
 
-      regionTabsEl.appendChild(btn);
+      frag.appendChild(btn);
     });
 
-    regionTabsEl.scrollLeft = prevScroll;
+    regionTabsEl.appendChild(frag);
+    if (preserveScroll && prevScroll) {
+      regionTabsEl.scrollLeft = prevScroll;
+    }
     if (shouldCenterActive && activeBtn) {
       centerActiveFilterButton(activeBtn);
     }
   }
 
-  function renderSedeChips(shouldCenterActive) {
+  function renderSedeChips(shouldCenterActive, preserveScroll) {
     if (state.region !== 'Antioquia') {
       sedeFilterWrap.hidden = true;
       return;
     }
 
     sedeFilterWrap.hidden = false;
-    var prevScroll = sedeChipsEl.scrollLeft;
+    var prevScroll = preserveScroll ? sedeChipsEl.scrollLeft : 0;
     sedeChipsEl.innerHTML = '';
+    var frag = document.createDocumentFragment();
     var activeChip = null;
 
     var sedeOptions = ['Todas'].concat(
@@ -161,13 +167,16 @@
 
       chip.addEventListener('click', function () {
         state.sede = sedeName;
-        renderAll({ centerSede: true });
+        renderAll({ centerSede: true, preserveScroll: true });
       });
 
-      sedeChipsEl.appendChild(chip);
+      frag.appendChild(chip);
     });
 
-    sedeChipsEl.scrollLeft = prevScroll;
+    sedeChipsEl.appendChild(frag);
+    if (preserveScroll && prevScroll) {
+      sedeChipsEl.scrollLeft = prevScroll;
+    }
     if (shouldCenterActive && activeChip) {
       centerActiveFilterButton(activeChip);
     }
@@ -218,7 +227,7 @@
     var dot =
       item.estado === 'en-velacion'
         ? '<span class="sg-pulse-dot" aria-hidden="true"></span>'
-        : '<i class="fas fa-dove" aria-hidden="true"></i>';
+        : utils.icon('dove');
 
     return (
       '<span class="sg-status-badge sg-status-badge--' +
@@ -242,17 +251,15 @@
     card.innerHTML =
       '<a href="' +
       detailUrl +
-      '" class="sg-obit-media" aria-label="Ver homenaje de ' +
-      utils.escapeHtml(item.nombre) +
-      '">' +
+      '" class="sg-obit-media">' +
       '<img src="' +
       utils.escapeHtml(item.foto) +
       '" alt="Fotografía en memoria de ' +
       utils.escapeHtml(item.nombre) +
-      '" loading="lazy" />' +
+      '" width="480" height="576" loading="lazy" decoding="async" />' +
       buildStatusBadgeHtml(item) +
       '<span class="sg-region-tag">' +
-      '<i class="fas fa-map-marker-alt" aria-hidden="true"></i>' +
+      utils.icon('map-marker') +
       '<span>' +
       utils.escapeHtml(item.region) +
       ' · ' +
@@ -270,7 +277,7 @@
       '</a></h2>' +
       '<div class="sg-obit-meta">' +
       '<div class="sg-obit-meta-item">' +
-      '<i class="fas fa-place-of-worship" aria-hidden="true"></i>' +
+      utils.icon('chapel') +
       '<span><strong>Sede / Sala:</strong> ' +
       utils.escapeHtml(item.sede) +
       ' — ' +
@@ -278,7 +285,7 @@
       '</span>' +
       '</div>' +
       '<div class="sg-obit-meta-item">' +
-      '<i class="fas fa-calendar-alt" aria-hidden="true"></i>' +
+      utils.icon('calendar') +
       '<span><strong>Exequias:</strong> ' +
       utils.escapeHtml(item.exequias.fecha) +
       ' · ' +
@@ -287,11 +294,15 @@
       '</div>' +
       '</div>' +
       '<div class="sg-obit-stats">' +
-      '<span><i class="fas fa-comment-dots" aria-hidden="true"></i> ' +
+      '<span>' +
+      utils.icon('comment') +
+      ' ' +
       condolencesCount +
       (condolencesCount === 1 ? ' condolencia' : ' condolencias') +
       '</span>' +
-      '<span><i class="fas fa-fire" aria-hidden="true"></i> ' +
+      '<span>' +
+      utils.icon('fire') +
+      ' ' +
       candlesCount +
       ' velas</span>' +
       '</div>' +
@@ -300,12 +311,14 @@
       '<a href="' +
       detailUrl +
       '" class="sg-btn-primary">' +
-      '<i class="fas fa-book-open" aria-hidden="true"></i> Ver homenaje' +
+      utils.icon('book-open') +
+      ' Ver homenaje' +
       '</a>' +
       '<button type="button" class="sg-btn-outline sg-card-share-btn" aria-label="Compartir obituario de ' +
       utils.escapeHtml(item.nombre) +
       '">' +
-      '<i class="fas fa-share-alt" aria-hidden="true"></i> Compartir' +
+      utils.icon('share') +
+      ' Compartir' +
       '</button>' +
       '</div>';
 
@@ -320,7 +333,12 @@
     return card;
   }
 
-  function renderGrid() {
+  function renderGrid(deferRemaining) {
+    if (pendingRenderTimer) {
+      window.clearTimeout(pendingRenderTimer);
+      pendingRenderTimer = null;
+    }
+
     var filtered = getFilteredObituaries();
     obituaryGridEl.innerHTML = '';
 
@@ -333,11 +351,13 @@
     resetFiltersBtn.hidden = !hasActiveFilter;
 
     if (filtered.length === 0) {
+      obituaryGridEl.hidden = true;
       emptyStateEl.hidden = false;
       resultsCountEl.innerHTML = 'Mostrando <strong>0</strong> obituarios';
       return;
     }
 
+    obituaryGridEl.hidden = false;
     emptyStateEl.hidden = true;
     resultsCountEl.innerHTML =
       'Mostrando <strong>' +
@@ -348,9 +368,27 @@
         ? ' en <strong>' + utils.escapeHtml(state.region) + '</strong>'
         : ' a nivel nacional');
 
-    filtered.forEach(function (item) {
-      obituaryGridEl.appendChild(createObituaryCard(item));
+    var initialBatch =
+      deferRemaining && filtered.length > 3 ? filtered.slice(0, 3) : filtered;
+    var restBatch =
+      deferRemaining && filtered.length > 3 ? filtered.slice(3) : [];
+
+    var frag = document.createDocumentFragment();
+    initialBatch.forEach(function (item) {
+      frag.appendChild(createObituaryCard(item));
     });
+    obituaryGridEl.appendChild(frag);
+
+    if (restBatch.length > 0) {
+      pendingRenderTimer = window.setTimeout(function () {
+        pendingRenderTimer = null;
+        var restFrag = document.createDocumentFragment();
+        restBatch.forEach(function (item) {
+          restFrag.appendChild(createObituaryCard(item));
+        });
+        obituaryGridEl.appendChild(restFrag);
+      }, 0);
+    }
   }
 
   function resetAllFilters() {
@@ -362,7 +400,7 @@
     searchClearEl.hidden = true;
     statusSelectEl.value = 'todos';
     syncRegionToUrl();
-    renderAll();
+    renderAll({ preserveScroll: true });
   }
 
   function openShareModal(obituary, triggerEl) {
@@ -447,13 +485,14 @@
 
   function renderAll(options) {
     var opts = options || {};
-    renderRegionTabs(Boolean(opts.centerRegion));
-    renderSedeChips(Boolean(opts.centerSede));
-    renderGrid();
+    var preserveScroll = Boolean(opts.preserveScroll);
+    renderRegionTabs(Boolean(opts.centerRegion), preserveScroll);
+    renderSedeChips(Boolean(opts.centerSede), preserveScroll);
+    renderGrid(Boolean(opts.initial));
   }
 
   utils.initMobileMenu();
   readRegionFromUrl();
   bindEvents();
-  renderAll();
+  renderAll({ initial: true });
 })();

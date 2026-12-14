@@ -9,6 +9,17 @@
   var CANDLE_COUNT_PREFIX = 'sg_candles_';
   var CANDLE_LIT_PREFIX = 'sg_candle_lit_';
 
+  function icon(name, extraClass) {
+    var cls = 'sg-icon' + (extraClass ? ' ' + extraClass : '');
+    return (
+      '<svg class="' +
+      cls +
+      '" aria-hidden="true" focusable="false"><use href="#sg-i-' +
+      escapeHtml(name) +
+      '"></use></svg>'
+    );
+  }
+
   function escapeHtml(str) {
     if (str === null || str === undefined) return '';
     return String(str)
@@ -289,7 +300,7 @@
 
     var toast = global.document.createElement('div');
     toast.className = 'sg-toast';
-    toast.innerHTML = '<i class="fas fa-check-circle" aria-hidden="true"></i><span></span>';
+    toast.innerHTML = icon('check-circle') + '<span></span>';
     toast.querySelector('span').textContent = message;
     container.appendChild(toast);
 
@@ -310,9 +321,12 @@
 
     if (!openBtn || !menu) return;
 
+    menu.inert = true;
+
     function open() {
       menu.classList.add('is-open');
       if (backdrop) backdrop.classList.add('is-open');
+      menu.inert = false;
       menu.setAttribute('aria-hidden', 'false');
       openBtn.setAttribute('aria-expanded', 'true');
       global.document.body.classList.add('sg-no-scroll');
@@ -326,6 +340,7 @@
       menu.classList.remove('is-open');
       if (backdrop) backdrop.classList.remove('is-open');
       menu.setAttribute('aria-hidden', 'true');
+      menu.inert = true;
       openBtn.setAttribute('aria-expanded', 'false');
       global.document.body.classList.remove('sg-no-scroll');
       if (restoreFocus) {
@@ -380,6 +395,7 @@
   }
 
   global.SGUtils = {
+    icon: icon,
     escapeHtml: escapeHtml,
     getInitialsAvatarDataUri: getInitialsAvatarDataUri,
     applyImageFallback: applyImageFallback,

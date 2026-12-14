@@ -15,32 +15,72 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="css/styles.css" />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+    <link rel="stylesheet" href="css/styles.min.css?v=4" />
   </head>
   <body>
+    <svg class="sg-svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="sg-i-clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 10.4 3.7 2.2-1 1.7-4.7-2.8V7h2z"/></symbol>
+      <symbol id="sg-i-map-marker" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></symbol>
+      <symbol id="sg-i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.4 11.4 0 0 0 3.58.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.58 1 1 0 0 1-.25 1.01z"/></symbol>
+      <symbol id="sg-i-phone-volume" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.4 11.4 0 0 0 3.58.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.58 1 1 0 0 1-.25 1.01zM14 3v2a7 7 0 0 1 7 7h2a9 9 0 0 0-9-9zm0 4v2a3 3 0 0 1 3 3h2a5 5 0 0 0-5-5z"/></symbol>
+      <symbol id="sg-i-whatsapp" viewBox="0 0 24 24"><path d="M12.04 2a9.94 9.94 0 0 0-8.49 15.13L2 22l5-1.31A9.95 9.95 0 1 0 12.04 2zm5.8 14.12c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12a17.4 17.4 0 0 1-1.72-.64c-3.03-1.31-5-4.37-5.15-4.57s-1.23-1.64-1.23-3.12.78-2.21 1.06-2.51a1.1 1.1 0 0 1 .81-.38h.58c.19 0 .44-.07.69.53s.87 2.13.95 2.28.13.34.03.54a2.1 2.1 0 0 1-.3.49c-.15.18-.32.4-.45.54s-.31.3-.13.6a8.9 8.9 0 0 0 1.63 2.03 8.1 8.1 0 0 0 2.36 1.46c.3.15.47.12.64-.08s.74-.86.94-1.16.4-.25.67-.15 1.74.82 2.04.97.5.22.57.34a2.5 2.5 0 0 1-.17 1.38z"/></symbol>
+      <symbol id="sg-i-facebook" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14A22 22 0 0 0 14.64 2C11.93 2 10 3.66 10 6.7v2.8H7v4h3V22h4z"/></symbol>
+      <symbol id="sg-i-instagram" viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 1 1-1.25 1.25 1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 1 1-5 5 5 5 0 0 1 5-5m0 2a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/></symbol>
+      <symbol id="sg-i-x-twitter" viewBox="0 0 24 24"><path d="M18.24 2.25h3.3l-7.22 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.82l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></symbol>
+      <symbol id="sg-i-bars" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></symbol>
+      <symbol id="sg-i-times" viewBox="0 0 24 24"><path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.3 19.71 2.89 18.3 9.18 12 2.89 5.71 4.3 4.3 10.59 10.6 16.89 4.3z"/></symbol>
+      <symbol id="sg-i-dove" viewBox="0 0 24 24"><path d="M21 5c-1.5 0-2.9.6-3.9 1.6l-1.5 1.5C13.7 6.3 11 5.2 8.2 5.4c1.3 1.4 2 3.2 2 5.1 0 .4-.1.8-.2 1.2L4.2 8.6C3.5 8.2 2.6 8.7 2.7 9.5c.3 2.4 1.8 4.4 4 5.3l-2.4 2.9c-.4.5 0 1.3.7 1.3h4.5l1.5 2c.4.5 1.2.4 1.4-.2l1.2-3.3c3-.4 5.4-2.8 5.9-5.8l.5-3.2c.2-1.1 1-2 2-2.3.5-.1.5-.8 0-1A3.6 3.6 0 0 0 21 5z"/></symbol>
+      <symbol id="sg-i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79l5 4.99L20.49 19zm-6 0a4.5 4.5 0 1 1 4.5-4.5 4.5 4.5 0 0 1-4.5 4.5z"/></symbol>
+      <symbol id="sg-i-map-marked" viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5c0 3.7 5 9 5 9s5-5.3 5-9a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm7.5 4-3.7 1.2-.8 1.1 3.5-1.1V20l-4.5 1.5-6-2-4.5 1.5v-5.7l2.5-.8-.8-1.2L2 14.3V22l6-2 6 2 6-2v-7z"/></symbol>
+      <symbol id="sg-i-building" viewBox="0 0 24 24"><path d="M4 22h16v-2h-1V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v16H4zm4-15h2v2H8zm0 4h2v2H8zm0 4h2v2H8zm6-8h2v2h-2zm0 4h2v2h-2zm0 4h2v2h-2zm-3 5v-3h2v3z"/></symbol>
+      <symbol id="sg-i-filter" viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></symbol>
+      <symbol id="sg-i-undo" viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62A7 7 0 0 1 19.5 16l2.37-.78A9.5 9.5 0 0 0 12.5 8z"/></symbol>
+      <symbol id="sg-i-envelope" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 3.2V18h16V7.2l-8 5zM12 10l8-5H4z"/></symbol>
+      <symbol id="sg-i-link" viewBox="0 0 24 24"><path d="M10.59 13.41a1.99 1.99 0 0 1 0-2.82l3.18-3.18a3 3 0 1 1 4.24 4.24l-1.77 1.77-1.41-1.41 1.77-1.77a1 1 0 1 0-1.42-1.42l-3.17 3.18a1 1 0 0 0 0 1.41 1 1 0 0 1-1.42 1.41zm2.82-2.82a1.99 1.99 0 0 1 0 2.82l-3.18 3.18a3 3 0 1 1-4.24-4.24l1.77-1.77 1.41 1.41-1.77 1.77a1 1 0 1 0 1.42 1.42l3.17-3.18a1 1 0 0 0 0-1.41 1 1 0 0 1 1.42-1.41z"/></symbol>
+      <symbol id="sg-i-chapel" viewBox="0 0 24 24"><path d="M12 2 6 7v4H4v11h6v-5a2 2 0 0 1 4 0v5h6V11h-2V7zm-1 5h2v3h-2z"/></symbol>
+      <symbol id="sg-i-calendar" viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm12 18H5V10h14z"/></symbol>
+      <symbol id="sg-i-comment" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7l-5 4V5a2 2 0 0 1 2-2zm4 8a1.25 1.25 0 1 0 1.25 1.25A1.25 1.25 0 0 0 8 11zm4 0a1.25 1.25 0 1 0 1.25 1.25A1.25 1.25 0 0 0 12 11zm4 0a1.25 1.25 0 1 0 1.25 1.25A1.25 1.25 0 0 0 16 11z"/></symbol>
+      <symbol id="sg-i-fire" viewBox="0 0 24 24"><path d="M13.5 2s.5 3-1.5 5c-1.5 1.5-3 2-3 5a4 4 0 0 0 8 0c0-2-1-3.5-1-3.5s2.5 1.5 2.5 5A6.5 6.5 0 0 1 12 20a6.5 6.5 0 0 1-6.5-6.5C5.5 9 9.5 6 13.5 2z"/></symbol>
+      <symbol id="sg-i-book-open" viewBox="0 0 24 24"><path d="M12 5.5A8 8 0 0 0 4 4v14a8 8 0 0 1 8 1.5A8 8 0 0 1 20 18V4a8 8 0 0 0-8 1.5zm1 12.2V6.9a6.5 6.5 0 0 1 5-1.1v10.8a6.5 6.5 0 0 0-5 1.1z"/></symbol>
+      <symbol id="sg-i-share" viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.24 1.02L8.91 13.7a3.2 3.2 0 0 0 0-1.4l6.85-3.32A3 3 0 1 0 15 7a3 3 0 0 0 .04.49L8.19 10.8a3 3 0 1 0 0 4.4l6.85 3.31A3 3 0 1 0 18 16z"/></symbol>
+      <symbol id="sg-i-arrow-left" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></symbol>
+      <symbol id="sg-i-feather" viewBox="0 0 24 24"><path d="M20.24 3.76a6 6 0 0 0-8.49 0L5 10.5V19h8.5l6.74-6.76a6 6 0 0 0 0-8.48zM7 17v-5.67l6.17-6.17a4 4 0 0 1 5.66 5.66L12.67 17zm-3 3h16v2H4z"/></symbol>
+      <symbol id="sg-i-print" viewBox="0 0 24 24"><path d="M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3zm-3 11H8v-5h8zm3-7a1 1 0 1 1 1-1 1 1 0 0 1-1 1zM18 3H6v4h12z"/></symbol>
+      <symbol id="sg-i-share-square" viewBox="0 0 24 24"><path d="M14 3v2h3.59l-7.3 7.29 1.42 1.42L19 6.41V10h2V3zm4 16H5V6h6V4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6h-2z"/></symbol>
+      <symbol id="sg-i-paper-plane" viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+      <symbol id="sg-i-church" viewBox="0 0 24 24"><path d="M18 12.22V9l-5-2.5V5h2V3h-2V1h-2v2H9v2h2v1.5L6 9v3.22L2 14v8h8v-3a2 2 0 0 1 4 0v3h8v-8zm-6 1.28a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5z"/></symbol>
+      <symbol id="sg-i-monument" viewBox="0 0 24 24"><path d="M12 2 9 6v10h6V6zm-5 15h10v2H7zm-2 3h14v2H5z"/></symbol>
+      <symbol id="sg-i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+      <symbol id="sg-i-check-circle" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-2 15-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></symbol>
+    </svg>
+
     <!-- Topbar Institucional -->
     <div class="sg-topbar">
       <div class="container sg-topbar-inner">
         <div class="sg-topbar-left">
           <span class="sg-topbar-item">
-            <i class="fas fa-clock" aria-hidden="true"></i>
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-clock"></use></svg>
             Atención inmediata 24/7 en el Valle de Aburrá y todo el país
           </span>
           <span class="sg-topbar-item">
-            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-map-marker"></use></svg>
             Sede Principal: Cra 52 #50 – 33, Itagüí
           </span>
         </div>
         <div class="sg-topbar-right">
           <a href="tel:6044407940" class="sg-topbar-link">
-            <i class="fas fa-phone-alt" aria-hidden="true"></i> (604) 440 79 40
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-phone"></use></svg> (604) 440 79 40
           </a>
           <a
             href="https://wa.me/573015146102"
@@ -48,7 +88,7 @@
             rel="noopener noreferrer"
             class="sg-topbar-link"
           >
-            <i class="fab fa-whatsapp" aria-hidden="true"></i> (+57) 301 514 6102
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-whatsapp"></use></svg> (+57) 301 514 6102
           </a>
         </div>
       </div>
@@ -63,10 +103,11 @@
           title="Funeraria San Gabriel — Obituario"
         >
           <img
-            src="assets/img/logo-general.png"
+            src="assets/img/logo-general.webp"
             alt="Funeraria San Gabriel"
-            width="180"
+            width="143"
             height="56"
+            decoding="async"
           />
         </a>
 
@@ -76,7 +117,7 @@
 
         <div class="sg-header-actions">
           <a href="tel:6044407940" class="sg-phone-pill">
-            <i class="fas fa-phone-volume" aria-hidden="true"></i>
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-phone-volume"></use></svg>
             <span>Línea 24h: (604) 440 79 40</span>
           </a>
         </div>
@@ -89,7 +130,7 @@
           aria-expanded="false"
           aria-controls="mobileMenu"
         >
-          <i class="fas fa-bars" aria-hidden="true"></i>
+          <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-bars"></use></svg>
         </button>
       </div>
     </header>
@@ -100,6 +141,7 @@
       id="mobileMenu"
       class="sg-mobile-menu"
       aria-hidden="true"
+      inert
       aria-label="Menú móvil"
     >
       <div class="sg-mobile-menu-head">
@@ -110,7 +152,7 @@
           class="sg-mobile-close"
           aria-label="Cerrar menú"
         >
-          <i class="fas fa-times" aria-hidden="true"></i>
+          <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-times"></use></svg>
         </button>
       </div>
       <nav class="sg-mobile-nav">
@@ -118,7 +160,7 @@
       </nav>
       <div class="sg-mobile-cta">
         <a href="tel:6044407940" class="sg-btn-primary">
-          <i class="fas fa-phone-alt" aria-hidden="true"></i> Llamar (604) 440 79 40
+          <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-phone"></use></svg> Llamar (604) 440 79 40
         </a>
         <a
           href="https://wa.me/573015146102"
@@ -126,16 +168,28 @@
           rel="noopener noreferrer"
           class="sg-btn-wa"
         >
-          <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp 24/7
+          <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-whatsapp"></use></svg> WhatsApp 24/7
         </a>
       </div>
     </aside>
 
     <!-- Hero Conmemorativo con Buscador -->
     <section class="sg-hero">
+      <picture class="sg-hero-picture" aria-hidden="true">
+        <source media="(max-width: 768px)" srcset="assets/img/banner-fune-mobile.webp" type="image/webp" />
+        <img
+          src="assets/img/banner-fune-desktop.webp"
+          alt=""
+          width="1280"
+          height="480"
+          class="sg-hero-bg"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
       <div class="container sg-hero-content">
         <span class="sg-hero-badge">
-          <i class="fas fa-dove" aria-hidden="true"></i>
+          <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-dove"></use></svg>
           Acompañamiento 24/7 · Cobertura Nacional
         </span>
         <h1 class="sg-hero-title">Obituario San Gabriel</h1>
@@ -146,7 +200,7 @@
         </p>
 
         <form id="searchForm" class="sg-search-box" role="search">
-          <i class="fas fa-search" aria-hidden="true"></i>
+          <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-search"></use></svg>
           <label for="searchInput" class="sr-only">
             Buscar por nombre del fallecido, municipio o sala de velación
           </label>
@@ -164,34 +218,41 @@
             aria-label="Limpiar búsqueda"
             hidden
           >
-            <i class="fas fa-times" aria-hidden="true"></i>
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-times"></use></svg>
           </button>
           <button type="submit" class="sg-search-btn">Buscar</button>
         </form>
       </div>
     </section>
 
-    <!-- Filtros por Región (estilo La Abadía) y Sede -->
+    <!-- Filtros por Región y Sede -->
     <section class="sg-filters-section" aria-label="Filtros de obituarios">
       <div class="container">
         <div class="sg-filters-panel">
           <div class="sg-filter-label">
-            <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-map-marked"></use></svg>
             Filtrar obituarios por región
           </div>
-          <div id="regionTabs" class="sg-region-tabs" role="tablist"></div>
+          <div id="regionTabs" class="sg-region-tabs" role="tablist">
+            <button type="button" class="sg-pill is-active" role="tab" aria-selected="true"><span>Todas</span><span class="sg-pill-count">9</span></button>
+            <button type="button" class="sg-pill" role="tab" aria-selected="false"><span>Antioquia</span><span class="sg-pill-count">4</span></button>
+            <button type="button" class="sg-pill" role="tab" aria-selected="false"><span>Cundinamarca</span><span class="sg-pill-count">2</span></button>
+            <button type="button" class="sg-pill" role="tab" aria-selected="false"><span>Valle del Cauca</span><span class="sg-pill-count">1</span></button>
+            <button type="button" class="sg-pill" role="tab" aria-selected="false"><span>Eje Cafetero</span><span class="sg-pill-count">1</span></button>
+            <button type="button" class="sg-pill" role="tab" aria-selected="false"><span>Costa Caribe</span><span class="sg-pill-count">1</span></button>
+          </div>
 
           <div class="sg-subfilters">
             <div id="sedeFilterWrap" class="sg-sede-filter-wrap" hidden>
               <span class="sg-filter-label sg-filter-label--inline">
-                <i class="fas fa-building" aria-hidden="true"></i> Sedes Antioquia:
+                <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-building"></use></svg> Sedes Antioquia:
               </span>
               <div id="sedeChips" class="sg-sede-pills"></div>
             </div>
 
             <div class="sg-status-filter">
               <label for="statusSelect" class="sg-filter-label sg-filter-label--inline">
-                <i class="fas fa-filter" aria-hidden="true"></i> Estado:
+                <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-filter"></use></svg> Estado:
               </label>
               <select id="statusSelect" class="sg-status-select">
                 <option value="todos">Todos los servicios</option>
@@ -204,27 +265,27 @@
         </div>
 
         <div class="sg-results-meta">
-          <div id="resultsCount" class="sg-results-count"></div>
+          <div id="resultsCount" class="sg-results-count">Mostrando <strong>9</strong> homenajes a nivel nacional</div>
           <button
             id="resetFiltersBtn"
             type="button"
             class="sg-reset-link"
             hidden
           >
-            <i class="fas fa-undo" aria-hidden="true"></i> Limpiar filtros
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-undo"></use></svg> Limpiar filtros
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Grilla de Tarjetas de Obituario (estilo Capillas de la Fe) -->
+    <!-- Grilla de Tarjetas de Obituario -->
     <main class="sg-directory-section">
       <div class="container">
         <div id="obituaryGrid" class="sg-obit-grid"></div>
 
         <div id="emptyState" class="sg-empty-state" hidden>
           <div class="sg-empty-icon">
-            <i class="fas fa-dove" aria-hidden="true"></i>
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-dove"></use></svg>
           </div>
           <h3>No encontramos obituarios con esos criterios</h3>
           <p>
@@ -256,10 +317,10 @@
             rel="noopener noreferrer"
             class="sg-btn-wa"
           >
-            <i class="fab fa-whatsapp" aria-hidden="true"></i> Escribir por WhatsApp
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-whatsapp"></use></svg> Escribir por WhatsApp
           </a>
           <a href="tel:6044407940" class="sg-btn-call-light">
-            <i class="fas fa-phone-alt" aria-hidden="true"></i> Llamar (604) 440 79 40
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-phone"></use></svg> Llamar (604) 440 79 40
           </a>
         </div>
       </div>
@@ -271,8 +332,12 @@
         <div class="sg-footer-grid">
           <div>
             <img
-              src="assets/img/logo-blanco-dorado.png"
+              src="assets/img/logo-blanco-dorado.webp"
               alt="Funeraria San Gabriel"
+              width="138"
+              height="54"
+              loading="lazy"
+              decoding="async"
               class="sg-footer-logo"
             />
             <p>
@@ -285,27 +350,27 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook Funeraria San Gabriel"
-                ><i class="fab fa-facebook-f" aria-hidden="true"></i
+                ><svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-facebook"></use></svg
               ></a>
               <a
                 href="https://funerariasangabriel.com/instagram"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram Funeraria San Gabriel"
-                ><i class="fab fa-instagram" aria-hidden="true"></i
+                ><svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-instagram"></use></svg
               ></a>
               <a
                 href="https://wa.me/573015146102"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Funeraria San Gabriel"
-                ><i class="fab fa-whatsapp" aria-hidden="true"></i
+                ><svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-whatsapp"></use></svg
               ></a>
             </div>
           </div>
 
           <div>
-            <h5>Sedes Antioquia</h5>
+            <h2 class="sg-footer-heading">Sedes Antioquia</h2>
             <ul>
               <li>Itagüí (Principal): Cra 52 #50 – 33</li>
               <li>Envigado: Calle 39Sur #40-14</li>
@@ -317,16 +382,16 @@
           </div>
 
           <div>
-            <h5>Contacto 24/7</h5>
+            <h2 class="sg-footer-heading">Contacto 24/7</h2>
             <ul>
               <li>
-                <i class="fas fa-phone" aria-hidden="true"></i> (604) 440 79 40
+                <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-phone"></use></svg> (604) 440 79 40
               </li>
               <li>
-                <i class="fab fa-whatsapp" aria-hidden="true"></i> (+57) 301 514 6102
+                <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-whatsapp"></use></svg> (+57) 301 514 6102
               </li>
               <li>
-                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-envelope"></use></svg>
                 <a href="mailto:comercial@funerariasangabriel.com"
                   >comercial@funerariasangabriel.com</a
                 >
@@ -350,7 +415,7 @@
       class="sg-wa-float"
       aria-label="Chatear por WhatsApp con Funeraria San Gabriel"
     >
-      <i class="fab fa-whatsapp" aria-hidden="true"></i>
+      <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-whatsapp"></use></svg>
     </a>
 
     <!-- Modal de Compartir desde Tarjeta -->
@@ -371,32 +436,32 @@
             class="sg-modal-close"
             aria-label="Cerrar ventana"
           >
-            <i class="fas fa-times" aria-hidden="true"></i>
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-times"></use></svg>
           </button>
         </div>
         <p id="shareModalSubtitle" class="sg-modal-subtitle"></p>
         <div class="sg-share-grid">
           <button type="button" class="sg-share-btn sg-share-btn--wa" data-share="whatsapp">
-            <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-whatsapp"></use></svg> WhatsApp
           </button>
           <button type="button" class="sg-share-btn sg-share-btn--fb" data-share="facebook">
-            <i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-facebook"></use></svg> Facebook
           </button>
           <button type="button" class="sg-share-btn sg-share-btn--x" data-share="x">
-            <i class="fab fa-x-twitter" aria-hidden="true"></i> Compartir en X
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-x-twitter"></use></svg> Compartir en X
           </button>
           <button type="button" class="sg-share-btn sg-share-btn--email" data-share="email">
-            <i class="fas fa-envelope" aria-hidden="true"></i> Correo
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-envelope"></use></svg> Correo
           </button>
           <button type="button" class="sg-share-btn sg-share-btn--copy" data-share="copy">
-            <i class="fas fa-link" aria-hidden="true"></i> Copiar enlace del obituario
+            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-link"></use></svg> Copiar enlace del obituario
           </button>
         </div>
       </div>
     </div>
 
-    <script src="js/data.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/data.min.js?v=3" defer></script>
+    <script src="js/utils.min.js?v=3" defer></script>
+    <script src="js/app.min.js?v=4" defer></script>
   </body>
 </html>

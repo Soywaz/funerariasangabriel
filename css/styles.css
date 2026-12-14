@@ -3,6 +3,24 @@
    Paleta extraída de https://www.funerariasangabriel.com/
    ========================================================================== */
 
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial');
+  size-adjust: 113%;
+  ascent-override: 86%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Cormorant Fallback';
+  src: local('Georgia');
+  size-adjust: 90%;
+  ascent-override: 98%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
 :root {
   --sg-navy: #1e3a8a;
   --sg-navy-dark: #0f2259;
@@ -10,6 +28,7 @@
   --sg-navy-light: #2563eb;
   --sg-gold: #ccb737;
   --sg-gold-dark: #a48616;
+  --sg-gold-text: #7a6009;
   --sg-gold-soft: #faf6e1;
   --sg-gold-border: rgba(204, 183, 55, 0.45);
   --sg-bg: #f4f5f7;
@@ -18,18 +37,18 @@
   --sg-footer: #060b16;
   --sg-text: #1f2937;
   --sg-text-secondary: #4b5563;
-  --sg-text-muted: #6b7280;
+  --sg-text-muted: #525a66;
   --sg-border: #e5e7eb;
-  --sg-whatsapp: #22c55e;
-  --sg-whatsapp-dark: #16a34a;
+  --sg-whatsapp: #15803d;
+  --sg-whatsapp-dark: #166534;
   --sg-shadow-sm: 0 2px 8px rgba(15, 34, 89, 0.06);
   --sg-shadow-md: 0 10px 28px rgba(15, 34, 89, 0.09);
   --sg-shadow-lg: 0 18px 42px rgba(15, 34, 89, 0.14);
   --sg-radius-sm: 8px;
   --sg-radius-md: 14px;
   --sg-radius-lg: 20px;
-  --sg-font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --sg-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --sg-font-sans: 'Montserrat', 'Montserrat Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sg-font-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif;
   --sg-header-h: 82px;
   --sg-container-px: clamp(1rem, 3vw, 1.5rem);
 }
@@ -97,6 +116,36 @@ textarea {
   border: 0;
 }
 
+.sg-svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sg-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.sg-icon--gold {
+  color: var(--sg-gold);
+}
+
+.sg-icon--gold-dark {
+  color: var(--sg-gold-text);
+}
+
+.sg-icon--xs {
+  width: 0.55em;
+  height: 0.55em;
+}
+
 .container {
   width: 100%;
   max-width: 1200px;
@@ -137,7 +186,7 @@ textarea {
   gap: 0.45rem;
 }
 
-.sg-topbar-item i {
+.sg-topbar-item .sg-icon {
   color: var(--sg-gold);
 }
 
@@ -237,7 +286,7 @@ textarea {
   transition: background 0.2s, transform 0.2s;
 }
 
-.sg-phone-pill i {
+.sg-phone-pill .sg-icon {
   color: var(--sg-gold);
 }
 
@@ -358,18 +407,37 @@ textarea {
 .sg-hero {
   position: relative;
   background-color: var(--sg-navy-deep);
-  background-image: linear-gradient(
-      135deg,
-      rgba(11, 24, 64, 0.92) 0%,
-      rgba(30, 58, 138, 0.86) 55%,
-      rgba(15, 34, 89, 0.94) 100%
-    ),
-    url('../assets/img/banner-fune.png');
-  background-size: cover;
-  background-position: center;
   color: #ffffff;
   padding: 4rem 0 4.5rem;
   overflow: hidden;
+}
+
+.sg-hero-picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sg-hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sg-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(11, 24, 64, 0.92) 0%,
+    rgba(30, 58, 138, 0.86) 55%,
+    rgba(15, 34, 89, 0.94) 100%
+  );
 }
 
 .sg-hero::after {
@@ -378,6 +446,7 @@ textarea {
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 2;
   height: 4px;
   background: linear-gradient(90deg, transparent, var(--sg-gold), var(--sg-gold-dark), transparent);
 }
@@ -442,7 +511,7 @@ textarea {
   box-shadow: 0 14px 36px rgba(6, 11, 22, 0.34), 0 0 0 3px rgba(204, 183, 55, 0.25);
 }
 
-.sg-search-box i {
+.sg-search-box .sg-icon {
   color: var(--sg-navy);
   font-size: 1rem;
   flex-shrink: 0;
@@ -539,7 +608,7 @@ textarea {
   margin-bottom: 0.75rem;
 }
 
-.sg-filter-label i {
+.sg-filter-label .sg-icon {
   color: var(--sg-gold-dark);
 }
 
@@ -561,6 +630,7 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
+  min-height: 40px;
 }
 
 .sg-pill {
@@ -684,6 +754,7 @@ textarea {
 .sg-results-count {
   font-size: 0.9rem;
   color: var(--sg-text-secondary);
+  min-height: 22px;
 }
 
 .sg-results-count strong {
@@ -716,6 +787,10 @@ textarea {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
+}
+
+.sg-obit-grid:empty {
+  min-height: 640px;
 }
 
 .sg-obit-card {
@@ -772,22 +847,21 @@ textarea {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  backdrop-filter: blur(6px);
 }
 
 .sg-status-badge--en-velacion {
-  background: rgba(15, 34, 89, 0.88);
+  background: rgba(15, 34, 89, 0.94);
   color: #fef3c7;
   border: 1px solid rgba(204, 183, 55, 0.55);
 }
 
 .sg-status-badge--exequias-hoy {
-  background: rgba(164, 134, 22, 0.92);
+  background: rgba(146, 118, 16, 0.95);
   color: #ffffff;
 }
 
 .sg-status-badge--homenaje {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   color: var(--sg-navy);
 }
 
@@ -796,19 +870,18 @@ textarea {
   height: 7px;
   border-radius: 50%;
   background: var(--sg-gold);
-  box-shadow: 0 0 0 0 rgba(204, 183, 55, 0.7);
-  animation: sgPulse 2s infinite;
+  animation: sgPulse 2s ease-in-out infinite;
 }
 
 @keyframes sgPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(204, 183, 55, 0.75);
-  }
-  70% {
-    box-shadow: 0 0 0 7px rgba(204, 183, 55, 0);
-  }
+  0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(204, 183, 55, 0);
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
   }
 }
 
@@ -826,7 +899,7 @@ textarea {
   gap: 0.4rem;
 }
 
-.sg-region-tag i {
+.sg-region-tag .sg-icon {
   color: var(--sg-gold);
 }
 
@@ -840,7 +913,7 @@ textarea {
 .sg-obit-years {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--sg-gold-dark);
+  color: var(--sg-gold-text);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 0.25rem;
@@ -875,11 +948,11 @@ textarea {
   gap: 0.55rem;
 }
 
-.sg-obit-meta-item i {
+.sg-obit-meta-item .sg-icon {
   color: var(--sg-navy);
   margin-top: 0.22rem;
   width: 14px;
-  text-align: center;
+  height: 14px;
   flex-shrink: 0;
 }
 
@@ -900,8 +973,8 @@ textarea {
   gap: 0.35rem;
 }
 
-.sg-obit-stats i {
-  color: var(--sg-gold-dark);
+.sg-obit-stats .sg-icon {
+  color: var(--sg-gold-text);
 }
 
 .sg-obit-actions {
@@ -1132,14 +1205,25 @@ textarea {
 
 .sg-memorial-hero {
   position: relative;
-  background: linear-gradient(135deg, rgba(11, 24, 64, 0.96), rgba(30, 58, 138, 0.92)),
-    url('../assets/img/banner-fune.png') center/cover no-repeat;
+  background-color: var(--sg-navy-deep);
   color: #ffffff;
   padding: 3rem 0 3.25rem;
   border-bottom: 4px solid var(--sg-gold);
+  overflow: hidden;
+}
+
+.sg-memorial-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(11, 24, 64, 0.96), rgba(30, 58, 138, 0.92));
 }
 
 .sg-memorial-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 270px minmax(0, 1fr);
   gap: 2.25rem;
@@ -1173,6 +1257,7 @@ textarea {
   gap: 0.65rem;
   flex-wrap: wrap;
   margin-bottom: 0.85rem;
+  min-height: 31px;
 }
 
 .sg-tag-gold {
@@ -1205,6 +1290,7 @@ textarea {
   font-size: clamp(2.1rem, 4.4vw, 3.25rem);
   font-weight: 700;
   line-height: 1.08;
+  min-height: 1.12em;
   margin: 0 0 0.55rem;
   overflow-wrap: break-word;
 }
@@ -1213,6 +1299,7 @@ textarea {
   font-size: 0.95rem;
   color: rgba(255, 255, 255, 0.88);
   font-weight: 500;
+  min-height: 24px;
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -1225,6 +1312,7 @@ textarea {
   font-style: italic;
   font-size: 1.3rem;
   line-height: 1.45;
+  min-height: 3.1em;
   color: #f6e79c;
   margin: 0 0 1.5rem;
   padding-left: 1rem;
@@ -1320,6 +1408,10 @@ textarea {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   margin-bottom: 2.25rem;
+}
+
+#logisticsGrid:empty {
+  min-height: 220px;
 }
 
 .sg-info-card {
@@ -1658,7 +1750,7 @@ textarea {
   align-items: center;
   gap: 0.3rem;
   background: var(--sg-gold-soft);
-  color: var(--sg-gold-dark);
+  color: var(--sg-gold-text);
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   font-size: 0.72rem;
@@ -1782,7 +1874,7 @@ textarea {
   animation: sgFadeUp 0.25s ease;
 }
 
-.sg-toast i {
+.sg-toast .sg-icon {
   color: var(--sg-gold);
 }
 
@@ -1815,7 +1907,8 @@ textarea {
   margin-bottom: 1rem;
 }
 
-.sg-footer h5 {
+.sg-footer h5,
+.sg-footer-heading {
   color: #ffffff;
   font-size: 0.76rem;
   text-transform: uppercase;
@@ -2094,12 +2187,17 @@ textarea {
 
   .sg-memorial-epitaph {
     font-size: 1.15rem;
+    min-height: 4.5em;
     border-left: none;
     padding-left: 0;
     border-top: 2px solid var(--sg-gold);
     padding-top: 0.75rem;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  .sg-memorial-name {
+    min-height: 2.2em;
   }
 
   .sg-card-box {
@@ -2332,7 +2430,10 @@ textarea {
   .sg-related-section,
   .sg-support-band,
   .sg-footer,
-  .sg-wa-float {
+  .sg-wa-float,
+  .sg-hero-picture,
+  .sg-memorial-hero::before,
+  .sg-svg-sprite {
     display: none !important;
   }
 

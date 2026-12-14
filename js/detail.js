@@ -79,10 +79,12 @@
     utils.applyImageFallback(memorialPhotoEl, obituary.nombre);
 
     memorialStatusEl.innerHTML =
-      '<i class="fas fa-circle" style="font-size:0.55rem;" aria-hidden="true"></i> ' +
+      utils.icon('circle', 'sg-icon--xs') +
+      ' ' +
       utils.escapeHtml(obituary.estadoLabel);
     memorialRegionEl.innerHTML =
-      '<i class="fas fa-map-marker-alt" aria-hidden="true"></i> ' +
+      utils.icon('map-marker') +
+      ' ' +
       utils.escapeHtml(obituary.region + ' · ' + obituary.ciudad);
 
     memorialNameEl.textContent = obituary.nombre;
@@ -120,7 +122,9 @@
     logisticsGridEl.innerHTML =
       '<article class="sg-info-card">' +
       '<div class="sg-info-card-head">' +
-      '<div class="sg-info-icon"><i class="fas fa-place-of-worship" aria-hidden="true"></i></div>' +
+      '<div class="sg-info-icon">' +
+      utils.icon('chapel') +
+      '</div>' +
       '<h3>Velación</h3>' +
       '</div>' +
       '<p class="sg-info-line"><strong>Sala:</strong> ' +
@@ -138,12 +142,15 @@
       '<a href="' +
       utils.escapeHtml(obituary.velacion.mapaUrl) +
       '" target="_blank" rel="noopener noreferrer" class="sg-map-link">' +
-      '<i class="fas fa-map-marked-alt" aria-hidden="true"></i> Ver ubicación en Google Maps' +
+      utils.icon('map-marked') +
+      ' Ver ubicación en Google Maps' +
       '</a>' +
       '</article>' +
       '<article class="sg-info-card">' +
       '<div class="sg-info-card-head">' +
-      '<div class="sg-info-icon"><i class="fas fa-church" aria-hidden="true"></i></div>' +
+      '<div class="sg-info-icon">' +
+      utils.icon('church') +
+      '</div>' +
       '<h3>Ceremonia / Exequias</h3>' +
       '</div>' +
       '<p class="sg-info-line"><strong>Templo o capilla:</strong> ' +
@@ -161,7 +168,9 @@
       '</article>' +
       '<article class="sg-info-card">' +
       '<div class="sg-info-card-head">' +
-      '<div class="sg-info-icon"><i class="fas fa-monument" aria-hidden="true"></i></div>' +
+      '<div class="sg-info-icon">' +
+      utils.icon('monument') +
+      '</div>' +
       '<h3>Destino Final</h3>' +
       '</div>' +
       '<p class="sg-info-line"><strong>Disposición:</strong> ' +
@@ -202,7 +211,7 @@
       }
 
       var candleBadge = entry.conVela
-        ? '<span class="sg-condolence-candle"><i class="fas fa-fire" aria-hidden="true"></i> Vela encendida</span>'
+        ? '<span class="sg-condolence-candle">' + utils.icon('fire') + ' Vela encendida</span>'
         : '';
 
       card.innerHTML =
@@ -221,7 +230,8 @@
         utils.escapeHtml(entry.mensaje) +
         '</p>' +
         '<div class="sg-condolence-date">' +
-        '<i class="far fa-clock" aria-hidden="true"></i> ' +
+        utils.icon('clock') +
+        ' ' +
         utils.escapeHtml(entry.fecha) +
         '</div>';
 
@@ -252,9 +262,10 @@
         utils.escapeHtml(item.foto) +
         '" alt="' +
         utils.escapeHtml(item.nombre) +
-        '" loading="lazy" />' +
+        '" width="480" height="576" loading="lazy" decoding="async" />' +
         '<span class="sg-region-tag">' +
-        '<i class="fas fa-map-marker-alt" aria-hidden="true"></i> ' +
+        utils.icon('map-marker') +
+        ' ' +
         utils.escapeHtml(item.region + ' · ' + item.ciudad) +
         '</span>' +
         '</a>' +
@@ -268,7 +279,9 @@
         utils.escapeHtml(item.nombre) +
         '</a></h3>' +
         '<div class="sg-obit-meta">' +
-        '<div class="sg-obit-meta-item"><i class="fas fa-place-of-worship" aria-hidden="true"></i><span>' +
+        '<div class="sg-obit-meta-item">' +
+        utils.icon('chapel') +
+        '<span>' +
         utils.escapeHtml(item.sede) +
         '</span></div>' +
         '</div>' +
