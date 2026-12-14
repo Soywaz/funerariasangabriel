@@ -66,6 +66,8 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -462,6 +464,7 @@ textarea {
 .sg-hero-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   padding: 0.4rem 1rem;
   border-radius: 999px;
@@ -471,7 +474,10 @@ textarea {
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.04em;
+  line-height: 1.2;
   text-transform: uppercase;
+  white-space: nowrap;
+  max-width: 100%;
   margin-bottom: 1rem;
 }
 
@@ -2307,6 +2313,13 @@ textarea {
 }
 
 @media (max-width: 540px) {
+  .sg-hero-badge {
+    font-size: clamp(8.5px, 2.6vw, 11.5px);
+    letter-spacing: 0.02em;
+    gap: 0.45em;
+    padding: 0.42em 0.9em;
+  }
+
   .sg-memorial-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2339,11 +2352,6 @@ textarea {
 
   .sg-brand img {
     height: 38px;
-  }
-
-  .sg-hero-badge {
-    font-size: 0.7rem;
-    padding: 0.35rem 0.8rem;
   }
 
   .sg-search-box {
