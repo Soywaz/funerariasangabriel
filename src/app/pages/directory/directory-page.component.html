@@ -1,0 +1,196 @@
+<!-- Hero Conmemorativo con Buscador -->
+<section class="sg-hero">
+  <picture class="sg-hero-picture" aria-hidden="true">
+    <source media="(max-width: 768px)" srcset="assets/img/banner-fune-mobile.webp" type="image/webp" />
+    <img
+      src="assets/img/banner-fune-desktop.webp"
+      alt=""
+      width="1280"
+      height="480"
+      class="sg-hero-bg"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <div class="container sg-hero-content">
+    <span class="sg-hero-badge">
+      <svg sgIcon="dove"></svg>
+      Acompañamiento 24/7 · Cobertura Nacional
+    </span>
+    <h1 class="sg-hero-title">Obituario San Gabriel</h1>
+    <p class="sg-hero-subtitle">
+      Honramos la memoria de quienes parten con respeto y calidez. Consulta
+      las salas de velación por región, acompaña a las familias con un
+      mensaje de condolencia o comparte el homenaje.
+    </p>
+
+    <form id="searchForm" class="sg-search-box" role="search" (submit)="onSearchSubmit($event)">
+      <svg sgIcon="search"></svg>
+      <label for="searchInput" class="sr-only">
+        Buscar por nombre del fallecido, municipio o sala de velación
+      </label>
+      <input
+        #searchInputEl
+        id="searchInput"
+        type="search"
+        class="sg-search-input"
+        placeholder="Buscar por nombre, municipio o sala de velación..."
+        autocomplete="off"
+        [value]="query()"
+        (input)="onSearchInput($event)"
+      />
+      <button
+        id="searchClear"
+        type="button"
+        class="sg-search-clear"
+        aria-label="Limpiar búsqueda"
+        [hidden]="query().length === 0"
+        (click)="clearSearch()"
+      >
+        <svg sgIcon="times"></svg>
+      </button>
+      <button type="submit" class="sg-search-btn">Buscar</button>
+    </form>
+  </div>
+</section>
+
+<!-- Filtros por Región y Sede -->
+<section class="sg-filters-section" aria-label="Filtros de obituarios">
+  <div class="container">
+    <div class="sg-filters-panel">
+      <div class="sg-filter-row">
+        <div class="sg-region-filter">
+          <label for="regionSelect" class="sg-filter-label sg-filter-label--inline">
+            <svg sgIcon="map-marked"></svg>
+            Filtrar obituarios por región:
+          </label>
+          <select
+            id="regionSelect"
+            class="sg-status-select"
+            [value]="region()"
+            (change)="onRegionChange($event)"
+          >
+            @for (opt of regionOptions(); track opt.value) {
+              <option [value]="opt.value">{{ opt.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="sg-status-filter">
+          <label for="statusSelect" class="sg-filter-label sg-filter-label--inline">
+            <svg sgIcon="filter"></svg> Estado:
+          </label>
+          <select
+            id="statusSelect"
+            class="sg-status-select"
+            [value]="status()"
+            (change)="onStatusChange($event)"
+          >
+            <option value="todos">Todos los servicios</option>
+            <option value="en-velacion">En velación</option>
+            <option value="exequias-hoy">Exequias hoy</option>
+            <option value="homenaje">En memoria</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="sedeFilterWrap" class="sg-subfilters sg-sede-filter-wrap" [hidden]="region() !== 'Antioquia'">
+        <span class="sg-filter-label sg-filter-label--inline">
+          <svg sgIcon="building"></svg> Sedes Antioquia:
+        </span>
+        <div #sedeChipsEl id="sedeChips" class="sg-sede-pills">
+          @for (sedeName of sedeOptions; track sedeName) {
+            <button
+              type="button"
+              class="sg-sede-chip"
+              [class.is-active]="sede() === sedeName"
+              (click)="selectSede(sedeName, $event)"
+            >
+              {{ sedeName === 'Todas' ? 'Todas las sedes' : sedeName }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-results-meta">
+      <div id="resultsCount" class="sg-results-count">
+        @if (filteredObituaries().length === 0) {
+          Mostrando <strong>0</strong> obituarios
+        } @else {
+          Mostrando <strong>{{ filteredObituaries().length }}</strong>
+          {{ filteredObituaries().length === 1 ? ' homenaje' : ' homenajes' }}
+          @if (region() !== 'Todas') {
+            en <strong>{{ region() }}</strong>
+          } @else {
+            a nivel nacional
+          }
+        }
+      </div>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="sg-reset-link"
+        [hidden]="!hasActiveFilter()"
+        (click)="resetAllFilters()"
+      >
+        <svg sgIcon="undo"></svg> Limpiar filtros
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Grilla de Tarjetas de Obituario -->
+<main class="sg-directory-section">
+  <div class="container">
+    <div id="obituaryGrid" class="sg-obit-grid" [hidden]="filteredObituaries().length === 0">
+      @for (item of filteredObituaries(); track item.id) {
+        <article
+          sgObituaryCard
+          [obituary]="item"
+          (shareRequested)="openShareModal($event)"
+        ></article>
+      }
+    </div>
+
+    <div id="emptyState" class="sg-empty-state" [hidden]="filteredObituaries().length > 0">
+      <div class="sg-empty-icon">
+        <svg sgIcon="dove"></svg>
+      </div>
+      <h3>No encontramos obituarios con esos criterios</h3>
+      <p>
+        Intenta buscar otro nombre, selecciona otra región o restablece los
+        filtros para ver todos los homenajes activos.
+      </p>
+      <button
+        id="emptyResetBtn"
+        type="button"
+        class="sg-btn-primary"
+        (click)="resetAllFilters()"
+      >
+        Mostrar todos los obituarios
+      </button>
+    </div>
+  </div>
+</main>
+
+<app-support-band
+  title="Acompañamos a tu familia con respeto y calidez"
+  description="Más de 30 años brindando respaldo exequial en el Valle de Aburrá y cobertura nacional. ¿Necesitas información sobre una sala, traslado o arreglo floral?"
+  whatsappUrl="https://wa.me/573015146102?text=Hola%20Funeraria%20San%20Gabriel,%20requiero%20informaci%C3%B3n%20sobre%20un%20servicio%20de%20obituario."
+  whatsappLabel="Escribir por WhatsApp"
+  phoneLabel="Llamar (604) 440 79 40"
+/>
+
+<!-- WhatsApp Flotante -->
+<a
+  href="https://wa.me/573015146102?text=Hola%20Funeraria%20San%20Gabriel,%20necesito%20ayuda%20con%20un%20obituario."
+  target="_blank"
+  rel="noopener noreferrer"
+  class="sg-wa-float"
+  aria-label="Chatear por WhatsApp con Funeraria San Gabriel"
+>
+  <svg sgIcon="whatsapp"></svg>
+</a>
+
+<app-share-modal [obituary]="activeShareObituary()" (closed)="closeShareModal()" />

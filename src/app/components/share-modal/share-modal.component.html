@@ -1,0 +1,73 @@
+<!-- Modal de Compartir desde Tarjeta -->
+<div
+  id="shareModal"
+  class="sg-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="shareModalTitle"
+  [hidden]="!obituary()"
+  (click)="onBackdropClick($event)"
+>
+  <div class="sg-modal">
+    <div class="sg-modal-head">
+      <h3 id="shareModalTitle">Compartir homenaje</h3>
+      <button
+        #closeBtn
+        id="shareModalClose"
+        type="button"
+        class="sg-modal-close"
+        aria-label="Cerrar ventana"
+        (click)="close()"
+      >
+        <svg sgIcon="times"></svg>
+      </button>
+    </div>
+    <p id="shareModalSubtitle" class="sg-modal-subtitle">
+      @if (obituary(); as obit) {
+        Comparte el homenaje y los horarios de velación de {{ obit.nombre }} ({{ obit.ciudad }}).
+      }
+    </p>
+    <div class="sg-share-grid">
+      <button
+        type="button"
+        class="sg-share-btn sg-share-btn--wa"
+        data-share="whatsapp"
+        (click)="share('whatsapp')"
+      >
+        <svg sgIcon="whatsapp"></svg> WhatsApp
+      </button>
+      <button
+        type="button"
+        class="sg-share-btn sg-share-btn--fb"
+        data-share="facebook"
+        (click)="share('facebook')"
+      >
+        <svg sgIcon="facebook"></svg> Facebook
+      </button>
+      <button
+        type="button"
+        class="sg-share-btn sg-share-btn--x"
+        data-share="x"
+        (click)="share('x')"
+      >
+        <svg sgIcon="x-twitter"></svg> Compartir en X
+      </button>
+      <button
+        type="button"
+        class="sg-share-btn sg-share-btn--email"
+        data-share="email"
+        (click)="share('email')"
+      >
+        <svg sgIcon="envelope"></svg> Correo
+      </button>
+      <button
+        type="button"
+        class="sg-share-btn sg-share-btn--copy"
+        data-share="copy"
+        (click)="share('copy')"
+      >
+        <svg sgIcon="link"></svg> Copiar enlace del obituario
+      </button>
+    </div>
+  </div>
+</div>

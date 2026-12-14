@@ -2524,3 +2524,7 @@ textarea {
     break-inside: avoid;
   }
 }
+
+app-root {
+  display: block;
+}

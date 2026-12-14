@@ -1,56 +1,54 @@
-/* ==========================================================================
-   Funeraria San Gabriel — Datos de Obituarios, Regiones y Sedes Oficiales
-   ========================================================================== */
+import { AntioquiaSede, Obituary } from '../models/obituary.model';
 
-window.SG_REGIONS = [
+export const SG_REGIONS: readonly string[] = [
   'Todas',
   'Antioquia',
   'Cundinamarca',
   'Valle del Cauca',
   'Eje Cafetero',
-  'Costa Caribe'
+  'Costa Caribe',
 ];
 
-window.SG_ANTIOQUIA_SEDES = [
+export const SG_ANTIOQUIA_SEDES: readonly AntioquiaSede[] = [
   {
     nombre: 'Itagüí',
     badge: 'Sede Principal',
     direccion: 'Cra 52 #50 – 33',
-    mapaUrl: 'https://maps.app.goo.gl/3EgegPPJ7KJ3mcJS6'
+    mapaUrl: 'https://maps.app.goo.gl/3EgegPPJ7KJ3mcJS6',
   },
   {
     nombre: 'Envigado',
     badge: 'Sede Sur',
     direccion: 'Calle 39Sur #40-14',
-    mapaUrl: 'https://maps.app.goo.gl/qWpVEvJdhAR7hkBA7'
+    mapaUrl: 'https://maps.app.goo.gl/qWpVEvJdhAR7hkBA7',
   },
   {
     nombre: 'Caldas',
     badge: 'Sede Sur',
     direccion: 'Cra 50 # 126A Sur – 15',
-    mapaUrl: 'https://maps.app.goo.gl/oUMeQAYhMABieuNR7'
+    mapaUrl: 'https://maps.app.goo.gl/oUMeQAYhMABieuNR7',
   },
   {
     nombre: 'La Estrella',
     badge: 'Sede Sur',
     direccion: 'C.C. Venecia – Local 119',
-    mapaUrl: 'https://maps.app.goo.gl/bDCU7fKv4Snt1f4G8'
+    mapaUrl: 'https://maps.app.goo.gl/bDCU7fKv4Snt1f4G8',
   },
   {
     nombre: 'San Antonio de Prado',
     badge: 'Sede Valle de Aburrá',
     direccion: 'Cra 81 # 39Sur – 61',
-    mapaUrl: 'https://maps.app.goo.gl/ZY14ag2yYDTN64R79'
+    mapaUrl: 'https://maps.app.goo.gl/ZY14ag2yYDTN64R79',
   },
   {
     nombre: 'Armenia (Antioquia)',
     badge: 'Sede Occidente',
     direccion: 'Calle 10 # 7 – 03, Local 102',
-    mapaUrl: 'https://maps.app.goo.gl/HKFuac6TZtfNKnVZA'
-  }
+    mapaUrl: 'https://maps.app.goo.gl/HKFuac6TZtfNKnVZA',
+  },
 ];
 
-window.SG_OBITUARIES = [
+export const SG_OBITUARIES: readonly Obituary[] = [
   {
     id: 'arturo-restrepo-velez',
     nombre: 'Arturo Restrepo Vélez',
@@ -73,19 +71,19 @@ window.SG_OBITUARIES = [
       direccion: 'Cra 52 #50 – 33, Itagüí, Antioquia',
       mapaUrl: 'https://maps.app.goo.gl/3EgegPPJ7KJ3mcJS6',
       fecha: 'Domingo 13 y Lunes 14 de diciembre de 2026',
-      horario: 'Velación continua 24 horas'
+      horario: 'Velación continua 24 horas',
     },
     exequias: {
       lugar: 'Parroquia Nuestra Señora del Rosario',
       direccion: 'Parque Principal de Itagüí, Antioquia',
       fecha: 'Lunes 14 de diciembre de 2026',
-      hora: '3:00 p. m.'
+      hora: '3:00 p. m.',
     },
     destinoFinal: {
       tipo: 'Inhumación',
       lugar: 'Jardines Montesacro',
       ciudad: 'Itagüí, Antioquia',
-      hora: '4:30 p. m.'
+      hora: '4:30 p. m.',
     },
     velasIniciales: 28,
     condolenciasIniciales: [
@@ -97,7 +95,7 @@ window.SG_OBITUARIES = [
         mensaje:
           'Don Arturo fue un caballero ejemplar y un vecino siempre dispuesto a ayudar. Un abrazo solidario para doña Teresa y sus hijos.',
         fecha: '14 dic 2026, 08:15 a. m.',
-        conVela: true
+        conVela: true,
       },
       {
         id: 'init-2',
@@ -107,9 +105,9 @@ window.SG_OBITUARIES = [
         mensaje:
           'Elevamos nuestras oraciones por su descanso eterno. Que la paz de Dios fortalezca a toda la familia Restrepo.',
         fecha: '13 dic 2026, 09:40 p. m.',
-        conVela: true
-      }
-    ]
+        conVela: true,
+      },
+    ],
   },
   {
     id: 'martha-lucia-arango-mesa',
@@ -133,19 +131,19 @@ window.SG_OBITUARIES = [
       direccion: 'Calle 39Sur #40-14, Envigado, Antioquia',
       mapaUrl: 'https://maps.app.goo.gl/qWpVEvJdhAR7hkBA7',
       fecha: 'Domingo 13 y Lunes 14 de diciembre de 2026',
-      horario: 'Hasta las 1:30 p. m.'
+      horario: 'Hasta las 1:30 p. m.',
     },
     exequias: {
       lugar: 'Iglesia Santa Gertrudis La Magna',
       direccion: 'Parque Principal de Envigado, Antioquia',
       fecha: 'Lunes 14 de diciembre de 2026',
-      hora: '2:00 p. m.'
+      hora: '2:00 p. m.',
     },
     destinoFinal: {
       tipo: 'Cremación',
       lugar: 'Parque Cementerio Campos de Paz',
       ciudad: 'Medellín, Antioquia',
-      hora: '3:45 p. m.'
+      hora: '3:45 p. m.',
     },
     velasIniciales: 34,
     condolenciasIniciales: [
@@ -157,7 +155,7 @@ window.SG_OBITUARIES = [
         mensaje:
           'Martha querida, siempre recordaré nuestras tardes de café y tu sonrisa serena. Descansa en la gloria de Dios.',
         fecha: '14 dic 2026, 07:50 a. m.',
-        conVela: true
+        conVela: true,
       },
       {
         id: 'init-4',
@@ -167,9 +165,9 @@ window.SG_OBITUARIES = [
         mensaje:
           'Tía Martha, gracias por cada consejo y por tanto cariño. Acompaño de corazón a mis primos en este momento.',
         fecha: '13 dic 2026, 08:10 p. m.',
-        conVela: false
-      }
-    ]
+        conVela: false,
+      },
+    ],
   },
   {
     id: 'hernando-jose-cardona-gil',
@@ -193,19 +191,19 @@ window.SG_OBITUARIES = [
       direccion: 'Cra 50 # 126A Sur – 15, Caldas, Antioquia',
       mapaUrl: 'https://maps.app.goo.gl/oUMeQAYhMABieuNR7',
       fecha: 'Lunes 14 y Martes 15 de diciembre de 2026',
-      horario: 'Desde las 11:00 a. m.'
+      horario: 'Desde las 11:00 a. m.',
     },
     exequias: {
       lugar: 'Parroquia Nuestra Señora de las Mercedes',
       direccion: 'Parque Principal de Caldas, Antioquia',
       fecha: 'Martes 15 de diciembre de 2026',
-      hora: '11:00 a. m.'
+      hora: '11:00 a. m.',
     },
     destinoFinal: {
       tipo: 'Inhumación',
       lugar: 'Cementerio Municipal de Caldas',
       ciudad: 'Caldas, Antioquia',
-      hora: '12:15 p. m.'
+      hora: '12:15 p. m.',
     },
     velasIniciales: 19,
     condolenciasIniciales: [
@@ -217,9 +215,9 @@ window.SG_OBITUARIES = [
         mensaje:
           'Lamentamos profundamente el fallecimiento de don Hernando y enviamos nuestras más sinceras condolencias a su esposa e hijos.',
         fecha: '14 dic 2026, 09:20 a. m.',
-        conVela: true
-      }
-    ]
+        conVela: true,
+      },
+    ],
   },
   {
     id: 'lucila-betancur-de-correa',
@@ -243,19 +241,19 @@ window.SG_OBITUARIES = [
       direccion: 'C.C. Venecia – Local 119, La Estrella, Antioquia',
       mapaUrl: 'https://maps.app.goo.gl/bDCU7fKv4Snt1f4G8',
       fecha: '12 y 13 de diciembre de 2026',
-      horario: 'Ceremonia realizada'
+      horario: 'Ceremonia realizada',
     },
     exequias: {
       lugar: 'Basílica Menor Nuestra Señora del Chiquinquirá',
       direccion: 'La Estrella, Antioquia',
       fecha: '13 de diciembre de 2026',
-      hora: '4:00 p. m.'
+      hora: '4:00 p. m.',
     },
     destinoFinal: {
       tipo: 'Cenizario',
       lugar: 'Cenizario Parroquial La Estrella',
       ciudad: 'La Estrella, Antioquia',
-      hora: '5:15 p. m.'
+      hora: '5:15 p. m.',
     },
     velasIniciales: 41,
     condolenciasIniciales: [
@@ -267,7 +265,7 @@ window.SG_OBITUARIES = [
         mensaje:
           'Damos gracias a Dios por la vida de Lucila y su servicio incansable. Que brille para ella la luz perpetua.',
         fecha: '13 dic 2026, 06:30 p. m.',
-        conVela: true
+        conVela: true,
       },
       {
         id: 'init-7',
@@ -277,9 +275,9 @@ window.SG_OBITUARIES = [
         mensaje:
           'Mamá, gracias por enseñarnos a amar sin medida. Te llevaremos en cada paso de nuestras vidas.',
         fecha: '13 dic 2026, 07:45 p. m.',
-        conVela: true
-      }
-    ]
+        conVela: true,
+      },
+    ],
   },
   {
     id: 'gabriel-alberto-pinzon-ruiz',
@@ -303,19 +301,19 @@ window.SG_OBITUARIES = [
       direccion: 'Calle 98 # 18-35, Bogotá D.C.',
       mapaUrl: 'https://maps.google.com/?q=Calle+98+18-35+Bogota',
       fecha: 'Domingo 13 y Lunes 14 de diciembre de 2026',
-      horario: '7:00 a. m. a 10:00 p. m.'
+      horario: '7:00 a. m. a 10:00 p. m.',
     },
     exequias: {
       lugar: 'Parroquia Santa María del Lago',
       direccion: 'Av. Calle 80 # 73A-15, Bogotá D.C.',
       fecha: 'Martes 15 de diciembre de 2026',
-      hora: '10:30 a. m.'
+      hora: '10:30 a. m.',
     },
     destinoFinal: {
       tipo: 'Inhumación',
       lugar: 'Parque Cementerio Jardines de Paz',
       ciudad: 'Bogotá D.C.',
-      hora: '12:30 p. m.'
+      hora: '12:30 p. m.',
     },
     velasIniciales: 22,
     condolenciasIniciales: [
@@ -327,9 +325,9 @@ window.SG_OBITUARIES = [
         mensaje:
           'Un maestro y amigo inolvidable. Mis condolencias para su esposa y sus hijas en estos momentos de duelo.',
         fecha: '14 dic 2026, 08:05 a. m.',
-        conVela: true
-      }
-    ]
+        conVela: true,
+      },
+    ],
   },
   {
     id: 'clara-ines-rodriguez-paez',
@@ -353,19 +351,19 @@ window.SG_OBITUARIES = [
       direccion: 'Cra 9 # 14-28, Chía, Cundinamarca',
       mapaUrl: 'https://maps.google.com/?q=Chia+Cundinamarca',
       fecha: 'Domingo 13 y Lunes 14 de diciembre de 2026',
-      horario: 'Hasta las 2:30 p. m.'
+      horario: 'Hasta las 2:30 p. m.',
     },
     exequias: {
       lugar: 'Parroquia Santa Lucía de Chía',
       direccion: 'Parque Santander, Chía, Cundinamarca',
       fecha: 'Lunes 14 de diciembre de 2026',
-      hora: '3:00 p. m.'
+      hora: '3:00 p. m.',
     },
     destinoFinal: {
       tipo: 'Cremación',
       lugar: 'Jardines del Apogeo',
       ciudad: 'Bogotá D.C.',
-      hora: '5:00 p. m.'
+      hora: '5:00 p. m.',
     },
     velasIniciales: 17,
     condolenciasIniciales: [
@@ -377,9 +375,9 @@ window.SG_OBITUARIES = [
         mensaje:
           'Siempre admiramos tu vocación de servicio y ternura. Descansa en paz querida Clarita.',
         fecha: '14 dic 2026, 07:30 a. m.',
-        conVela: true
-      }
-    ]
+        conVela: true,
+      },
+    ],
   },
   {
     id: 'rodrigo-caicedo-holguin',
@@ -403,19 +401,19 @@ window.SG_OBITUARIES = [
       direccion: 'Calle 5 # 42-18, Cali, Valle del Cauca',
       mapaUrl: 'https://maps.google.com/?q=Calle+5+42-18+Cali',
       fecha: 'Domingo 13 y Lunes 14 de diciembre de 2026',
-      horario: 'Velación continua'
+      horario: 'Velación continua',
     },
     exequias: {
       lugar: 'Templo La Ermita',
       direccion: 'Centro Histórico de Cali',
       fecha: 'Martes 15 de diciembre de 2026',
-      hora: '10:00 a. m.'
+      hora: '10:00 a. m.',
     },
     destinoFinal: {
       tipo: 'Inhumación',
       lugar: 'Cementerio Metropolitano del Sur',
       ciudad: 'Cali, Valle del Cauca',
-      hora: '11:45 a. m.'
+      hora: '11:45 a. m.',
     },
     velasIniciales: 15,
     condolenciasIniciales: [
@@ -427,9 +425,9 @@ window.SG_OBITUARIES = [
         mensaje:
           'Un fuerte abrazo para toda la familia Caicedo. Don Rodrigo siempre nos recibió con una sonrisa.',
         fecha: '13 dic 2026, 10:15 p. m.',
-        conVela: true
-      }
-    ]
+        conVela: true,
+      },
+    ],
   },
   {
     id: 'beatriz-elena-giraldo-lopez',
@@ -453,19 +451,19 @@ window.SG_OBITUARIES = [
       direccion: 'Av. 30 de Agosto # 36-10, Pereira, Risaralda',
       mapaUrl: 'https://maps.google.com/?q=Pereira+Risaralda',
       fecha: '12 y 13 de diciembre de 2026',
-      horario: 'Ceremonia realizada'
+      horario: 'Ceremonia realizada',
     },
     exequias: {
       lugar: 'Catedral Nuestra Señora de la Pobreza',
       direccion: 'Plaza de Bolívar, Pereira',
       fecha: '13 de diciembre de 2026',
-      hora: '3:00 p. m.'
+      hora: '3:00 p. m.',
     },
     destinoFinal: {
       tipo: 'Cremación',
       lugar: 'Parque La Ofrenda',
       ciudad: 'Pereira, Risaralda',
-      hora: '4:30 p. m.'
+      hora: '4:30 p. m.',
     },
     velasIniciales: 26,
     condolenciasIniciales: [
@@ -477,9 +475,9 @@ window.SG_OBITUARIES = [
         mensaje:
           'Desde Manizales nos unimos en oración por el eterno descanso de nuestra querida Beatriz.',
         fecha: '13 dic 2026, 05:10 p. m.',
-        conVela: true
-      }
-    ]
+        conVela: true,
+      },
+    ],
   },
   {
     id: 'eduardo-enrique-vargas-mendoza',
@@ -503,19 +501,19 @@ window.SG_OBITUARIES = [
       direccion: 'Cra 54 # 68-42, Barranquilla, Atlántico',
       mapaUrl: 'https://maps.google.com/?q=El+Prado+Barranquilla',
       fecha: 'Domingo 13 y Lunes 14 de diciembre de 2026',
-      horario: '8:00 a. m. a 11:00 p. m.'
+      horario: '8:00 a. m. a 11:00 p. m.',
     },
     exequias: {
       lugar: 'Iglesia Nuestra Señora del Carmen',
       direccion: 'Barrio El Prado, Barranquilla',
       fecha: 'Martes 15 de diciembre de 2026',
-      hora: '9:30 a. m.'
+      hora: '9:30 a. m.',
     },
     destinoFinal: {
       tipo: 'Inhumación',
       lugar: 'Jardines de la Eternidad',
       ciudad: 'Puerto Colombia, Atlántico',
-      hora: '11:15 a. m.'
+      hora: '11:15 a. m.',
     },
     velasIniciales: 20,
     condolenciasIniciales: [
@@ -527,8 +525,8 @@ window.SG_OBITUARIES = [
         mensaje:
           'Profesor Vargas, gracias por su paciencia, rigor y calidez humana. Siempre lo recordaremos.',
         fecha: '14 dic 2026, 08:40 a. m.',
-        conVela: true
-      }
-    ]
-  }
+        conVela: true,
+      },
+    ],
+  },
 ];

@@ -1,0 +1,95 @@
+<a [routerLink]="['/obituario', obituary().id]" class="sg-obit-media">
+  <img
+    [src]="obituary().foto"
+    [alt]="compact() ? obituary().nombre : 'Fotografía en memoria de ' + obituary().nombre"
+    width="480"
+    height="576"
+    loading="lazy"
+    decoding="async"
+    (error)="obituaryService.onImageError($event, obituary().nombre)"
+  />
+  @if (!compact()) {
+    <span
+      class="sg-status-badge"
+      [class.sg-status-badge--en-velacion]="obituary().estado === 'en-velacion'"
+      [class.sg-status-badge--exequias-hoy]="obituary().estado === 'exequias-hoy'"
+      [class.sg-status-badge--homenaje]="obituary().estado === 'homenaje'"
+    >
+      @if (obituary().estado === 'en-velacion') {
+        <span class="sg-pulse-dot" aria-hidden="true"></span>
+      } @else {
+        <svg sgIcon="dove"></svg>
+      }
+      <span>{{ obituary().estadoLabel }}</span>
+    </span>
+  }
+  <span class="sg-region-tag">
+    <svg sgIcon="map-marker"></svg>
+    <span>{{ obituary().region }} · {{ obituary().ciudad }}</span>
+  </span>
+</a>
+
+<div class="sg-obit-body">
+  <div class="sg-obit-years">{{ obituary().anios }}</div>
+  @if (compact()) {
+    <h3 class="sg-obit-name">
+      <a [routerLink]="['/obituario', obituary().id]">{{ obituary().nombre }}</a>
+    </h3>
+  } @else {
+    <h2 class="sg-obit-name">
+      <a [routerLink]="['/obituario', obituary().id]">{{ obituary().nombre }}</a>
+    </h2>
+  }
+
+  <div class="sg-obit-meta">
+    @if (compact()) {
+      <div class="sg-obit-meta-item">
+        <svg sgIcon="chapel"></svg>
+        <span>{{ obituary().sede }}</span>
+      </div>
+    } @else {
+      <div class="sg-obit-meta-item">
+        <svg sgIcon="chapel"></svg>
+        <span><strong>Sede / Sala:</strong> {{ obituary().sede }} — {{ obituary().velacion.sala }}</span>
+      </div>
+      <div class="sg-obit-meta-item">
+        <svg sgIcon="calendar"></svg>
+        <span><strong>Exequias:</strong> {{ obituary().exequias.fecha }} · {{ obituary().exequias.hora }}</span>
+      </div>
+    }
+  </div>
+
+  @if (!compact()) {
+    <div class="sg-obit-stats">
+      <span>
+        <svg sgIcon="comment"></svg>
+        {{ condolencesCount() }} {{ condolencesCount() === 1 ? 'condolencia' : 'condolencias' }}
+      </span>
+      <span>
+        <svg sgIcon="fire"></svg>
+        {{ candlesCount() }} velas
+      </span>
+    </div>
+  }
+</div>
+
+<div class="sg-obit-actions">
+  @if (compact()) {
+    <a [routerLink]="['/obituario', obituary().id]" class="sg-btn-primary">
+      Ver homenaje
+    </a>
+  } @else {
+    <a [routerLink]="['/obituario', obituary().id]" class="sg-btn-primary">
+      <svg sgIcon="book-open"></svg> Ver homenaje
+    </a>
+    <button
+      #shareBtn
+      type="button"
+      class="sg-btn-outline sg-card-share-btn"
+      [attr.aria-label]="'Compartir obituario de ' + obituary().nombre"
+      (click)="onShareClick(shareBtn)"
+    >
+      <svg sgIcon="share"></svg> Compartir
+    </button>
+  }
+</div>

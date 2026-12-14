@@ -1,0 +1,470 @@
+@if (obituary(); as obit) {
+  <!-- Breadcrumb -->
+  <div class="sg-breadcrumb-bar">
+    <div class="container sg-breadcrumb-inner">
+      <nav id="breadcrumbNav" class="sg-breadcrumb" aria-label="Ruta de navegación">
+        <a routerLink="/">Obituarios</a>
+        <span>/</span>
+        <a id="breadcrumbRegion" routerLink="/" [queryParams]="{ region: obit.region }">{{ obit.region }}</a>
+        <span>/</span>
+        <strong id="breadcrumbName">{{ obit.nombre }}</strong>
+      </nav>
+
+      <a routerLink="/" class="sg-btn-outline">
+        <svg sgIcon="arrow-left"></svg> Volver al listado
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero del Homenaje Individual -->
+  <section class="sg-memorial-hero">
+    <picture class="sg-hero-picture" aria-hidden="true">
+      <source media="(max-width: 768px)" srcset="assets/img/banner-fune-mobile.webp" type="image/webp" />
+      <img
+        src="assets/img/banner-fune-desktop.webp"
+        alt=""
+        width="1280"
+        height="480"
+        class="sg-hero-bg"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <div class="container sg-memorial-grid">
+      <div class="sg-portrait-frame">
+        <img
+          id="memorialPhoto"
+          [src]="obit.foto"
+          [alt]="'Retrato en memoria de ' + obit.nombre"
+          width="254"
+          height="305"
+          fetchpriority="high"
+          decoding="async"
+          (error)="obituaryService.onImageError($event, obit.nombre)"
+        />
+      </div>
+
+      <div>
+        <div class="sg-memorial-tags">
+          <span id="memorialStatus" class="sg-tag-gold">
+            <svg sgIcon="circle" class="sg-icon--xs"></svg> {{ obit.estadoLabel }}
+          </span>
+          <span id="memorialRegion" class="sg-tag-light">
+            <svg sgIcon="map-marker"></svg> {{ obit.region }} · {{ obit.ciudad }}
+          </span>
+        </div>
+
+        <h1 id="memorialName" class="sg-memorial-name">{{ obit.nombre }}</h1>
+
+        <div class="sg-memorial-dates">
+          <span>
+            <svg sgIcon="dove" class="sg-icon--gold"></svg>
+            <span id="memorialDatesText">{{ obit.fechaNacimiento }} — {{ obit.fechaFallecimiento }}</span>
+          </span>
+          <span class="sg-date-sep" aria-hidden="true">·</span>
+          <span id="memorialSede">Sede {{ obit.sede }}</span>
+        </div>
+
+        <blockquote id="memorialEpitaph" class="sg-memorial-epitaph">{{ obit.epitafio }}</blockquote>
+
+        <div class="sg-memorial-actions">
+          <a
+            href="#libroCondolencias"
+            class="sg-btn-gold sg-memorial-action--full"
+            (click)="scrollTo($event, 'libroCondolencias')"
+          >
+            <svg sgIcon="feather"></svg>
+            Dejar condolencia
+          </a>
+          <button
+            id="candleBtn"
+            type="button"
+            class="sg-btn-candle sg-memorial-action--full"
+            [class.is-lit]="isLit()"
+            (click)="onToggleCandle()"
+          >
+            <svg sgIcon="fire" class="sg-icon--gold"></svg>
+            <span id="candleBtnLabel">{{ isLit() ? 'Vela encendida' : 'Encender una vela' }}</span>
+            (<strong id="candleCount">{{ candleCount() }}</strong>)
+          </button>
+          <a
+            href="#compartirHomenaje"
+            class="sg-btn-ghost-light"
+            (click)="scrollTo($event, 'compartirHomenaje')"
+          >
+            <svg sgIcon="share"></svg>
+            Compartir
+          </a>
+          <button id="printBtn" type="button" class="sg-btn-ghost-light" (click)="onPrint()">
+            <svg sgIcon="print"></svg>
+            Imprimir esquela
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido Principal de la Landing -->
+  <main class="sg-detail-main">
+    <div class="container">
+      <!-- Logística Exequial -->
+      <section aria-labelledby="logisticsTitle">
+        <h2 id="logisticsTitle" class="sg-section-heading">
+          Información de Velación y Exequias
+        </h2>
+        <p class="sg-section-subtitle">
+          Detalles del acompañamiento presencial, ceremonia religiosa y destino
+          final.
+        </p>
+
+        <div id="logisticsGrid" class="sg-logistics-grid">
+          <article class="sg-info-card">
+            <div class="sg-info-card-head">
+              <div class="sg-info-icon">
+                <svg sgIcon="chapel"></svg>
+              </div>
+              <h3>Velación</h3>
+            </div>
+            <p class="sg-info-line"><strong>Sala:</strong> {{ obit.velacion.sala }}</p>
+            <p class="sg-info-line"><strong>Lugar:</strong> {{ obit.velacion.lugar }}</p>
+            <p class="sg-info-line"><strong>Dirección:</strong> {{ obit.velacion.direccion }}</p>
+            <p class="sg-info-line">
+              <strong>Fecha y horario:</strong> {{ obit.velacion.fecha }} · {{ obit.velacion.horario }}
+            </p>
+            <a
+              [href]="obit.velacion.mapaUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sg-map-link"
+            >
+              <svg sgIcon="map-marked"></svg> Ver ubicación en Google Maps
+            </a>
+          </article>
+
+          <article class="sg-info-card">
+            <div class="sg-info-card-head">
+              <div class="sg-info-icon">
+                <svg sgIcon="church"></svg>
+              </div>
+              <h3>Ceremonia / Exequias</h3>
+            </div>
+            <p class="sg-info-line"><strong>Templo o capilla:</strong> {{ obit.exequias.lugar }}</p>
+            <p class="sg-info-line"><strong>Dirección:</strong> {{ obit.exequias.direccion }}</p>
+            <p class="sg-info-line"><strong>Fecha:</strong> {{ obit.exequias.fecha }}</p>
+            <p class="sg-info-line"><strong>Hora de la ceremonia:</strong> {{ obit.exequias.hora }}</p>
+          </article>
+
+          <article class="sg-info-card">
+            <div class="sg-info-card-head">
+              <div class="sg-info-icon">
+                <svg sgIcon="monument"></svg>
+              </div>
+              <h3>Destino Final</h3>
+            </div>
+            <p class="sg-info-line"><strong>Disposición:</strong> {{ obit.destinoFinal.tipo }}</p>
+            <p class="sg-info-line"><strong>Lugar:</strong> {{ obit.destinoFinal.lugar }}</p>
+            <p class="sg-info-line"><strong>Ciudad:</strong> {{ obit.destinoFinal.ciudad }}</p>
+            <p class="sg-info-line"><strong>Hora estimada:</strong> {{ obit.destinoFinal.hora }}</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Dos Columnas: Reseña + Compartir | Libro de Condolencias -->
+      <div class="sg-two-col">
+        <!-- Columna Izquierda -->
+        <div>
+          <section class="sg-card-box" aria-labelledby="bioTitle">
+            <h2 id="bioTitle" class="sg-section-heading sg-section-heading--md">
+              Reseña en su Memoria
+            </h2>
+            <p id="memorialBio" class="sg-bio-text">{{ obit.biografia }}</p>
+            <a
+              id="whatsappSupportBtn"
+              [href]="whatsappSupportUrl()"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sg-btn-wa"
+            >
+              <svg sgIcon="whatsapp"></svg>
+              Coordinar arreglo floral o asesoría 24/7
+            </a>
+          </section>
+
+          <section
+            id="compartirHomenaje"
+            class="sg-card-box sg-share-card"
+            aria-labelledby="shareTitle"
+          >
+            <h2 id="shareTitle" class="sg-section-heading sg-section-heading--md">
+              Compartir este Obituario
+            </h2>
+            <p class="sg-section-subtitle sg-section-subtitle--tight">
+              Comparte los horarios de velación y este espacio de condolencias
+              con familiares y amigos.
+            </p>
+
+            <div class="sg-share-grid">
+              <button
+                id="shareWaBtn"
+                type="button"
+                class="sg-share-btn sg-share-btn--wa"
+                (click)="shareService.shareWhatsApp(obit)"
+              >
+                <svg sgIcon="whatsapp"></svg> WhatsApp
+              </button>
+              <button
+                id="shareFbBtn"
+                type="button"
+                class="sg-share-btn sg-share-btn--fb"
+                (click)="shareService.shareFacebook(obit)"
+              >
+                <svg sgIcon="facebook"></svg> Facebook
+              </button>
+              <button
+                id="shareXBtn"
+                type="button"
+                class="sg-share-btn sg-share-btn--x"
+                (click)="shareService.shareX(obit)"
+              >
+                <svg sgIcon="x-twitter"></svg> Compartir en X
+              </button>
+              <button
+                id="shareEmailBtn"
+                type="button"
+                class="sg-share-btn sg-share-btn--email"
+                (click)="shareService.shareEmail(obit)"
+              >
+                <svg sgIcon="envelope"></svg> Correo
+              </button>
+              <button
+                id="copyLinkBtn"
+                type="button"
+                class="sg-share-btn sg-share-btn--copy"
+                (click)="shareService.copyLink(obit)"
+              >
+                <svg sgIcon="link"></svg> Copiar enlace directo
+              </button>
+              <button
+                id="nativeShareBtn"
+                type="button"
+                class="sg-share-btn sg-share-btn--native"
+                [hidden]="!shareService.canNativeShare()"
+                (click)="shareService.nativeShare(obit)"
+              >
+                <svg sgIcon="share-square"></svg> Compartir desde tu dispositivo
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Columna Derecha: Libro de Condolencias -->
+        <div id="libroCondolencias">
+          <section class="sg-card-box sg-condolence-form-card" aria-labelledby="formTitle">
+            <div class="sg-condolences-header">
+              <div>
+                <h2 id="formTitle" class="sg-section-heading sg-section-heading--md">
+                  Enviar Mensaje de Condolencia
+                </h2>
+                <p class="sg-section-subtitle sg-section-subtitle--flush">
+                  Acompaña a la familia con palabras de aliento, fe y gratitud.
+                </p>
+              </div>
+              <span id="condolenceCounterBadge" class="sg-count-pill">
+                {{ condolences().length }}
+                {{ condolences().length === 1 ? ' mensaje recibido' : ' mensajes recibidos' }}
+              </span>
+            </div>
+
+            <form id="condolenceForm" novalidate (submit)="onSubmitCondolence($event)">
+              <div class="sg-form-row">
+                <div class="sg-form-group">
+                  <label for="authorInput" class="sg-form-label">
+                    Tu nombre completo *
+                  </label>
+                  <input
+                    #authorInputRef
+                    id="authorInput"
+                    type="text"
+                    class="sg-input"
+                    placeholder="Ej. Carolina Restrepo"
+                    maxlength="80"
+                    required
+                    [value]="author()"
+                    (input)="onAuthorInput($event)"
+                  />
+                </div>
+
+                <div class="sg-form-group">
+                  <label for="relationSelect" class="sg-form-label">
+                    Vínculo con la familia
+                  </label>
+                  <select
+                    id="relationSelect"
+                    class="sg-select"
+                    [value]="relation()"
+                    (change)="onRelationChange($event)"
+                  >
+                    <option value="Familiar">Familiar</option>
+                    <option value="Amigo(a)">Amigo(a)</option>
+                    <option value="Compañero(a) de trabajo">Compañero(a) de trabajo</option>
+                    <option value="Vecino(a)">Vecino(a)</option>
+                    <option value="Conocido(a)">Conocido(a)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="sg-form-group">
+                <label for="cityInput" class="sg-form-label">
+                  Ciudad (opcional)
+                </label>
+                <input
+                  id="cityInput"
+                  type="text"
+                  class="sg-input"
+                  placeholder="Ej. Itagüí, Medellín, Bogotá..."
+                  maxlength="60"
+                  [value]="city()"
+                  (input)="onCityInput($event)"
+                />
+              </div>
+
+              <div class="sg-form-group">
+                <label for="messageInput" class="sg-form-label">
+                  Mensaje de condolencia *
+                </label>
+                <div class="sg-suggested-chips" aria-label="Frases sugeridas">
+                  <button
+                    type="button"
+                    class="sg-phrase-chip"
+                    (click)="applyPhrase('Acompañamos de corazón a toda la familia en este difícil momento. Que Dios les brinde fortaleza y paz.')"
+                  >
+                    + Fortaleza y paz
+                  </button>
+                  <button
+                    type="button"
+                    class="sg-phrase-chip"
+                    (click)="applyPhrase('Su recuerdo vivirá por siempre en quienes tuvimos el privilegio de compartir su bondad y alegría.')"
+                  >
+                    + Su recuerdo vivirá
+                  </button>
+                  <button
+                    type="button"
+                    class="sg-phrase-chip"
+                    (click)="applyPhrase('Elevamos una oración por su eterno descanso y abrazamos con solidaridad a sus seres queridos.')"
+                  >
+                    + Oración y abrazo
+                  </button>
+                </div>
+
+                <textarea
+                  #messageInputRef
+                  id="messageInput"
+                  class="sg-textarea"
+                  placeholder="Escribe aquí tus palabras de cariño y solidaridad..."
+                  maxlength="500"
+                  required
+                  [value]="message()"
+                  (input)="onMessageInput($event)"
+                ></textarea>
+                <div class="sg-char-counter">
+                  <span id="formErrorMsg" class="sg-form-error">{{ formError() }}</span>
+                  <span><span id="charCount">{{ message().length }}</span> / 500</span>
+                </div>
+              </div>
+
+              <label class="sg-checkbox-row">
+                <input
+                  id="includeCandleCheck"
+                  type="checkbox"
+                  [checked]="includeCandle()"
+                  (change)="onIncludeCandleChange($event)"
+                />
+                <span>
+                  <svg sgIcon="fire" class="sg-icon--gold-dark"></svg>
+                  Incluir una vela virtual encendida junto a mi mensaje
+                </span>
+              </label>
+
+              <button type="submit" class="sg-btn-primary sg-btn-block">
+                <svg sgIcon="paper-plane"></svg>
+                Publicar condolencia en el libro de honor
+              </button>
+            </form>
+          </section>
+
+          <!-- Muro de Mensajes -->
+          <section class="sg-card-box" aria-labelledby="wallTitle">
+            <div class="sg-condolences-header">
+              <h3 id="wallTitle" class="sg-section-heading sg-section-heading--sm">
+                Mensajes de Condolencia
+              </h3>
+            </div>
+            <div id="condolenceList" class="sg-condolence-list">
+              @if (condolences().length === 0) {
+                <p class="sg-section-subtitle">
+                  Sé la primera persona en dejar un mensaje de apoyo a la familia.
+                </p>
+              } @else {
+                @for (entry of condolences(); track entry.id) {
+                  <article class="sg-condolence-card">
+                    <div class="sg-condolence-top">
+                      <div>
+                        <div class="sg-condolence-author">{{ entry.autor }}</div>
+                        <div class="sg-condolence-rel">
+                          {{ entry.relacion || 'Amigo(a)' }}@if (entry.ciudad) { · {{ entry.ciudad }} }
+                        </div>
+                      </div>
+                      @if (entry.conVela) {
+                        <span class="sg-condolence-candle">
+                          <svg sgIcon="fire"></svg> Vela encendida
+                        </span>
+                      }
+                    </div>
+                    <p class="sg-condolence-msg">{{ entry.mensaje }}</p>
+                    <div class="sg-condolence-date">
+                      <svg sgIcon="clock"></svg> {{ entry.fecha }}
+                    </div>
+                  </article>
+                }
+              }
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Otros Homenajes en la Región -->
+      <section class="sg-related-section" aria-labelledby="relatedTitle">
+        <h2 id="relatedTitle" class="sg-section-heading">
+          Otros homenajes en la región
+        </h2>
+        <p class="sg-section-subtitle">
+          Consulta otros servicios activos publicados por Funeraria San Gabriel.
+        </p>
+        <div id="relatedGrid" class="sg-obit-grid">
+          @for (item of relatedObituaries(); track item.id) {
+            <article sgObituaryCard [obituary]="item" [compact]="true"></article>
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <app-support-band
+    title="¿Necesitas orientación para asistir a la velación?"
+    description="Nuestro equipo de atención 24/7 te guía sobre salas disponibles, rutas de acceso o envío de ofrendas florales."
+    whatsappUrl="https://wa.me/573015146102"
+    whatsappLabel="WhatsApp 24/7"
+    phoneLabel="(604) 440 79 40"
+  />
+
+  <!-- WhatsApp Flotante -->
+  <a
+    href="https://wa.me/573015146102?text=Hola%20Funeraria%20San%20Gabriel,%20necesito%20informaci%C3%B3n%20sobre%20este%20obituario."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="sg-wa-float"
+    aria-label="Chatear por WhatsApp con Funeraria San Gabriel"
+  >
+    <svg sgIcon="whatsapp"></svg>
+  </a>
+}

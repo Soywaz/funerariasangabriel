@@ -1,0 +1,22 @@
+<!-- Banda de Acompañamiento 24/7 -->
+<section class="sg-support-band">
+  <div class="container sg-support-inner">
+    <div class="sg-support-copy">
+      <h2>{{ title() }}</h2>
+      <p>{{ description() }}</p>
+    </div>
+    <div class="sg-support-actions">
+      <a
+        [href]="whatsappUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="sg-btn-wa"
+      >
+        <svg sgIcon="whatsapp"></svg> {{ whatsappLabel() }}
+      </a>
+      <a href="tel:6044407940" class="sg-btn-call-light">
+        <svg sgIcon="phone"></svg> {{ phoneLabel() }}
+      </a>
+    </div>
+  </div>
+</section>
