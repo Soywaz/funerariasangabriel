@@ -80,17 +80,28 @@
     }).length;
   }
 
-  function centerActiveFilterButton(btn) {
-    if (!btn || typeof btn.scrollIntoView !== 'function') return;
-    try {
-      btn.scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest'
-      });
-    } catch (e) {
-      // Ignorar si opciones de scrollIntoView no están soportadas
+  function centerActiveFilterButton(container, btn) {
+    if (!container || !btn) return;
+    if (container.scrollWidth <= container.clientWidth) return;
+    var containerRect = container.getBoundingClientRect();
+    var btnRect = btn.getBoundingClientRect();
+    var targetLeft =
+      container.scrollLeft +
+      (btnRect.left - containerRect.left) -
+      (containerRect.width - btnRect.width) / 2;
+    targetLeft = Math.max(
+      0,
+      Math.min(targetLeft, container.scrollWidth - container.clientWidth)
+    );
+    if (typeof container.scrollTo === 'function') {
+      try {
+        container.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        return;
+      } catch (e) {
+        // Fallback below
+      }
     }
+    container.scrollLeft = targetLeft;
   }
 
   function renderRegionTabs(shouldCenterActive, preserveScroll) {
@@ -134,7 +145,7 @@
       regionTabsEl.scrollLeft = prevScroll;
     }
     if (shouldCenterActive && activeBtn) {
-      centerActiveFilterButton(activeBtn);
+      centerActiveFilterButton(regionTabsEl, activeBtn);
     }
   }
 
@@ -178,7 +189,7 @@
       sedeChipsEl.scrollLeft = prevScroll;
     }
     if (shouldCenterActive && activeChip) {
-      centerActiveFilterButton(activeChip);
+      centerActiveFilterButton(sedeChipsEl, activeChip);
     }
   }
 
