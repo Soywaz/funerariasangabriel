@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Obituario | Funeraria San Gabriel</title>
+    <meta
+      name="description"
+      content="Consulta los obituarios por región y sede de Funeraria San Gabriel. Conoce horarios de velación, exequias, envía condolencias y comparte homenajes."
+    />
+    <link rel="icon" href="assets/img/isotipo-dorado.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Topbar Institucional -->
+    <div class="sg-topbar">
+      <div class="container sg-topbar-inner">
+        <div class="sg-topbar-left">
+          <span class="sg-topbar-item">
+            <i class="fas fa-clock" aria-hidden="true"></i>
+            Atención inmediata 24/7 en el Valle de Aburrá y todo el país
+          </span>
+          <span class="sg-topbar-item">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            Sede Principal: Cra 52 #50 – 33, Itagüí
+          </span>
+        </div>
+        <div class="sg-topbar-right">
+          <a href="tel:6044407940" class="sg-topbar-link">
+            <i class="fas fa-phone-alt" aria-hidden="true"></i> (604) 440 79 40
+          </a>
+          <a
+            href="https://wa.me/573015146102"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sg-topbar-link"
+          >
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> (+57) 301 514 6102
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Corporativo -->
+    <header class="sg-header">
+      <div class="container sg-header-inner">
+        <a
+          href="index.html"
+          class="sg-brand"
+          title="Funeraria San Gabriel — Obituario"
+        >
+          <img
+            src="assets/img/logo-general.png"
+            alt="Funeraria San Gabriel"
+            width="180"
+            height="56"
+          />
+        </a>
+
+        <nav class="sg-nav" aria-label="Navegación principal">
+          <a href="index.html" class="sg-nav-link is-active">Obituarios</a>
+        </nav>
+
+        <div class="sg-header-actions">
+          <a href="tel:6044407940" class="sg-phone-pill">
+            <i class="fas fa-phone-volume" aria-hidden="true"></i>
+            <span>Línea 24h: (604) 440 79 40</span>
+          </a>
+        </div>
+
+        <button
+          id="openMenu"
+          type="button"
+          class="sg-menu-toggle"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Menú Móvil -->
+    <div id="mobileBackdrop" class="sg-mobile-backdrop"></div>
+    <aside
+      id="mobileMenu"
+      class="sg-mobile-menu"
+      aria-hidden="true"
+      aria-label="Menú móvil"
+    >
+      <div class="sg-mobile-menu-head">
+        <span>Funeraria San Gabriel</span>
+        <button
+          id="closeMenu"
+          type="button"
+          class="sg-mobile-close"
+          aria-label="Cerrar menú"
+        >
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav class="sg-mobile-nav">
+        <a href="index.html" class="is-active">Obituarios</a>
+      </nav>
+      <div class="sg-mobile-cta">
+        <a href="tel:6044407940" class="sg-btn-primary">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i> Llamar (604) 440 79 40
+        </a>
+        <a
+          href="https://wa.me/573015146102"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sg-btn-wa"
+        >
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp 24/7
+        </a>
+      </div>
+    </aside>
+
+    <!-- Hero Conmemorativo con Buscador -->
+    <section class="sg-hero">
+      <div class="container sg-hero-content">
+        <span class="sg-hero-badge">
+          <i class="fas fa-dove" aria-hidden="true"></i>
+          Acompañamiento 24/7 · Cobertura Nacional
+        </span>
+        <h1 class="sg-hero-title">Obituario San Gabriel</h1>
+        <p class="sg-hero-subtitle">
+          Honramos la memoria de quienes parten con respeto y calidez. Consulta
+          las salas de velación por región, acompaña a las familias con un
+          mensaje de condolencia o comparte el homenaje.
+        </p>
+
+        <form id="searchForm" class="sg-search-box" role="search">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <label for="searchInput" class="sr-only">
+            Buscar por nombre del fallecido, municipio o sala de velación
+          </label>
+          <input
+            id="searchInput"
+            type="search"
+            class="sg-search-input"
+            placeholder="Buscar por nombre, municipio o sala de velación..."
+            autocomplete="off"
+          />
+          <button
+            id="searchClear"
+            type="button"
+            class="sg-search-clear"
+            aria-label="Limpiar búsqueda"
+            hidden
+          >
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+          <button type="submit" class="sg-search-btn">Buscar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Filtros por Región (estilo La Abadía) y Sede -->
+    <section class="sg-filters-section" aria-label="Filtros de obituarios">
+      <div class="container">
+        <div class="sg-filters-panel">
+          <div class="sg-filter-label">
+            <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+            Filtrar obituarios por región
+          </div>
+          <div id="regionTabs" class="sg-region-tabs" role="tablist"></div>
+
+          <div class="sg-subfilters">
+            <div id="sedeFilterWrap" class="sg-sede-filter-wrap" hidden>
+              <span class="sg-filter-label sg-filter-label--inline">
+                <i class="fas fa-building" aria-hidden="true"></i> Sedes Antioquia:
+              </span>
+              <div id="sedeChips" class="sg-sede-pills"></div>
+            </div>
+
+            <div class="sg-status-filter">
+              <label for="statusSelect" class="sg-filter-label sg-filter-label--inline">
+                <i class="fas fa-filter" aria-hidden="true"></i> Estado:
+              </label>
+              <select id="statusSelect" class="sg-status-select">
+                <option value="todos">Todos los servicios</option>
+                <option value="en-velacion">En velación</option>
+                <option value="exequias-hoy">Exequias hoy</option>
+                <option value="homenaje">En memoria</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="sg-results-meta">
+          <div id="resultsCount" class="sg-results-count"></div>
+          <button
+            id="resetFiltersBtn"
+            type="button"
+            class="sg-reset-link"
+            hidden
+          >
+            <i class="fas fa-undo" aria-hidden="true"></i> Limpiar filtros
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grilla de Tarjetas de Obituario (estilo Capillas de la Fe) -->
+    <main class="sg-directory-section">
+      <div class="container">
+        <div id="obituaryGrid" class="sg-obit-grid"></div>
+
+        <div id="emptyState" class="sg-empty-state" hidden>
+          <div class="sg-empty-icon">
+            <i class="fas fa-dove" aria-hidden="true"></i>
+          </div>
+          <h3>No encontramos obituarios con esos criterios</h3>
+          <p>
+            Intenta buscar otro nombre, selecciona otra región o restablece los
+            filtros para ver todos los homenajes activos.
+          </p>
+          <button id="emptyResetBtn" type="button" class="sg-btn-primary">
+            Mostrar todos los obituarios
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Banda de Acompañamiento 24/7 -->
+    <section class="sg-support-band">
+      <div class="container sg-support-inner">
+        <div class="sg-support-copy">
+          <h2>Acompañamos a tu familia con respeto y calidez</h2>
+          <p>
+            Más de 30 años brindando respaldo exequial en el Valle de Aburrá y
+            cobertura nacional. ¿Necesitas información sobre una sala, traslado o
+            arreglo floral?
+          </p>
+        </div>
+        <div class="sg-support-actions">
+          <a
+            href="https://wa.me/573015146102?text=Hola%20Funeraria%20San%20Gabriel,%20requiero%20informaci%C3%B3n%20sobre%20un%20servicio%20de%20obituario."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sg-btn-wa"
+          >
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Escribir por WhatsApp
+          </a>
+          <a href="tel:6044407940" class="sg-btn-call-light">
+            <i class="fas fa-phone-alt" aria-hidden="true"></i> Llamar (604) 440 79 40
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Corporativo -->
+    <footer class="sg-footer">
+      <div class="container">
+        <div class="sg-footer-grid">
+          <div>
+            <img
+              src="assets/img/logo-blanco-dorado.png"
+              alt="Funeraria San Gabriel"
+              class="sg-footer-logo"
+            />
+            <p>
+              Más de 30 años brindando tranquilidad, solemnidad y respaldo
+              exequial integral a las familias colombianas.
+            </p>
+            <div class="sg-footer-socials">
+              <a
+                href="https://funerariasangabriel.com/facebook"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook Funeraria San Gabriel"
+                ><i class="fab fa-facebook-f" aria-hidden="true"></i
+              ></a>
+              <a
+                href="https://funerariasangabriel.com/instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram Funeraria San Gabriel"
+                ><i class="fab fa-instagram" aria-hidden="true"></i
+              ></a>
+              <a
+                href="https://wa.me/573015146102"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp Funeraria San Gabriel"
+                ><i class="fab fa-whatsapp" aria-hidden="true"></i
+              ></a>
+            </div>
+          </div>
+
+          <div>
+            <h5>Sedes Antioquia</h5>
+            <ul>
+              <li>Itagüí (Principal): Cra 52 #50 – 33</li>
+              <li>Envigado: Calle 39Sur #40-14</li>
+              <li>Caldas: Cra 50 # 126A Sur – 15</li>
+              <li>La Estrella: C.C. Venecia – Local 119</li>
+              <li>San Antonio de Prado: Cra 81 # 39Sur – 61</li>
+              <li>Armenia (Ant.): Calle 10 # 7 – 03, Loc. 102</li>
+            </ul>
+          </div>
+
+          <div>
+            <h5>Contacto 24/7</h5>
+            <ul>
+              <li>
+                <i class="fas fa-phone" aria-hidden="true"></i> (604) 440 79 40
+              </li>
+              <li>
+                <i class="fab fa-whatsapp" aria-hidden="true"></i> (+57) 301 514 6102
+              </li>
+              <li>
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <a href="mailto:comercial@funerariasangabriel.com"
+                  >comercial@funerariasangabriel.com</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sg-footer-bottom">
+          <span>© 2026 Funeraria San Gabriel. Todos los derechos reservados.</span>
+          <span>Obituario y Homenajes Virtuales · Antioquia y Colombia</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a
+      href="https://wa.me/573015146102?text=Hola%20Funeraria%20San%20Gabriel,%20necesito%20ayuda%20con%20un%20obituario."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="sg-wa-float"
+      aria-label="Chatear por WhatsApp con Funeraria San Gabriel"
+    >
+      <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Modal de Compartir desde Tarjeta -->
+    <div
+      id="shareModal"
+      class="sg-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="shareModalTitle"
+      hidden
+    >
+      <div class="sg-modal">
+        <div class="sg-modal-head">
+          <h3 id="shareModalTitle">Compartir homenaje</h3>
+          <button
+            id="shareModalClose"
+            type="button"
+            class="sg-modal-close"
+            aria-label="Cerrar ventana"
+          >
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p id="shareModalSubtitle" class="sg-modal-subtitle"></p>
+        <div class="sg-share-grid">
+          <button type="button" class="sg-share-btn sg-share-btn--wa" data-share="whatsapp">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+          </button>
+          <button type="button" class="sg-share-btn sg-share-btn--fb" data-share="facebook">
+            <i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook
+          </button>
+          <button type="button" class="sg-share-btn sg-share-btn--x" data-share="x">
+            <i class="fab fa-x-twitter" aria-hidden="true"></i> Compartir en X
+          </button>
+          <button type="button" class="sg-share-btn sg-share-btn--email" data-share="email">
+            <i class="fas fa-envelope" aria-hidden="true"></i> Correo
+          </button>
+          <button type="button" class="sg-share-btn sg-share-btn--copy" data-share="copy">
+            <i class="fas fa-link" aria-hidden="true"></i> Copiar enlace del obituario
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
