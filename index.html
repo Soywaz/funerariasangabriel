@@ -26,7 +26,7 @@
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap"
       />
     </noscript>
-    <link rel="stylesheet" href="css/styles.min.css?v=6" />
+    <link rel="stylesheet" href="css/styles.min.css?v=7" />
   </head>
   <body>
     <svg class="sg-svg-sprite" aria-hidden="true" focusable="false">
@@ -229,25 +229,20 @@
     <section class="sg-filters-section" aria-label="Filtros de obituarios">
       <div class="container">
         <div class="sg-filters-panel">
-          <div class="sg-filter-label">
-            <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-map-marked"></use></svg>
-            Filtrar obituarios por región
-          </div>
-          <div id="regionTabs" class="sg-region-tabs" role="tablist">
-            <button type="button" class="sg-pill is-active" role="tab" aria-selected="true"><span>Todas</span><span class="sg-pill-count">9</span></button>
-            <button type="button" class="sg-pill" role="tab" aria-selected="false"><span>Antioquia</span><span class="sg-pill-count">4</span></button>
-            <button type="button" class="sg-pill" role="tab" aria-selected="false"><span>Cundinamarca</span><span class="sg-pill-count">2</span></button>
-            <button type="button" class="sg-pill" role="tab" aria-selected="false"><span>Valle del Cauca</span><span class="sg-pill-count">1</span></button>
-            <button type="button" class="sg-pill" role="tab" aria-selected="false"><span>Eje Cafetero</span><span class="sg-pill-count">1</span></button>
-            <button type="button" class="sg-pill" role="tab" aria-selected="false"><span>Costa Caribe</span><span class="sg-pill-count">1</span></button>
-          </div>
-
-          <div class="sg-subfilters">
-            <div id="sedeFilterWrap" class="sg-sede-filter-wrap" hidden>
-              <span class="sg-filter-label sg-filter-label--inline">
-                <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-building"></use></svg> Sedes Antioquia:
-              </span>
-              <div id="sedeChips" class="sg-sede-pills"></div>
+          <div class="sg-filter-row">
+            <div class="sg-region-filter">
+              <label for="regionSelect" class="sg-filter-label sg-filter-label--inline">
+                <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-map-marked"></use></svg>
+                Filtrar obituarios por región:
+              </label>
+              <select id="regionSelect" class="sg-status-select">
+                <option value="Todas">Todas las regiones (9)</option>
+                <option value="Antioquia">Antioquia (4)</option>
+                <option value="Cundinamarca">Cundinamarca (2)</option>
+                <option value="Valle del Cauca">Valle del Cauca (1)</option>
+                <option value="Eje Cafetero">Eje Cafetero (1)</option>
+                <option value="Costa Caribe">Costa Caribe (1)</option>
+              </select>
             </div>
 
             <div class="sg-status-filter">
@@ -261,6 +256,13 @@
                 <option value="homenaje">En memoria</option>
               </select>
             </div>
+          </div>
+
+          <div id="sedeFilterWrap" class="sg-subfilters sg-sede-filter-wrap" hidden>
+            <span class="sg-filter-label sg-filter-label--inline">
+              <svg class="sg-icon" aria-hidden="true" focusable="false"><use href="#sg-i-building"></use></svg> Sedes Antioquia:
+            </span>
+            <div id="sedeChips" class="sg-sede-pills"></div>
           </div>
         </div>
 
@@ -462,6 +464,6 @@
 
     <script src="js/data.min.js?v=3" defer></script>
     <script src="js/utils.min.js?v=3" defer></script>
-    <script src="js/app.min.js?v=5" defer></script>
+    <script src="js/app.min.js?v=6" defer></script>
   </body>
 </html>

@@ -641,70 +641,13 @@ textarea {
   max-width: 100%;
 }
 
-.sg-region-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  min-height: 40px;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.sg-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-  border: 1px solid var(--sg-border);
-  background: #f9fafb;
-  color: var(--sg-text-secondary);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.sg-pill:hover {
-  border-color: var(--sg-navy);
-  color: var(--sg-navy);
-  background: #eff6ff;
-}
-
-.sg-pill.is-active {
-  background: var(--sg-navy);
-  border-color: var(--sg-navy);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
-}
-
-.sg-pill-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: rgba(30, 58, 138, 0.1);
-  color: var(--sg-navy);
-}
-
-.sg-pill.is-active .sg-pill-count {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-}
-
 .sg-subfilters {
   margin-top: 1.1rem;
   padding-top: 1.1rem;
   border-top: 1px dashed var(--sg-border);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 1rem;
   flex-wrap: wrap;
   min-width: 0;
@@ -744,6 +687,15 @@ textarea {
   background: linear-gradient(135deg, var(--sg-gold), var(--sg-gold-dark));
   border-color: transparent;
   color: #ffffff;
+}
+
+.sg-region-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sg-status-filter {
@@ -2313,13 +2265,18 @@ textarea {
     border-radius: var(--sg-radius-md);
   }
 
+  .sg-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
   .sg-subfilters {
     flex-direction: column;
     align-items: stretch;
     flex-wrap: nowrap;
   }
 
-  .sg-region-tabs,
   .sg-sede-pills {
     flex-wrap: nowrap;
     width: 100%;
@@ -2333,12 +2290,10 @@ textarea {
     padding: 0.1rem 0 0.35rem;
   }
 
-  .sg-region-tabs::-webkit-scrollbar,
   .sg-sede-pills::-webkit-scrollbar {
     display: none;
   }
 
-  .sg-pill,
   .sg-sede-chip {
     flex-shrink: 0;
     scroll-snap-align: start;
@@ -2356,8 +2311,10 @@ textarea {
   .sg-filter-label--inline {
     margin-right: 0;
     max-width: 100%;
+    white-space: normal;
   }
 
+  .sg-region-filter,
   .sg-status-filter {
     margin-left: 0;
     width: 100%;

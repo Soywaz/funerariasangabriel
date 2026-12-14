@@ -19,7 +19,7 @@
     query: ''
   };
 
-  var regionTabsEl = document.getElementById('regionTabs');
+  var regionSelectEl = document.getElementById('regionSelect');
   var sedeFilterWrap = document.getElementById('sedeFilterWrap');
   var sedeChipsEl = document.getElementById('sedeChips');
   var statusSelectEl = document.getElementById('statusSelect');
@@ -104,49 +104,23 @@
     container.scrollLeft = targetLeft;
   }
 
-  function renderRegionTabs(shouldCenterActive, preserveScroll) {
-    var prevScroll = preserveScroll ? regionTabsEl.scrollLeft : 0;
-    regionTabsEl.innerHTML = '';
+  function populateRegionSelect() {
+    regionSelectEl.innerHTML = '';
     var frag = document.createDocumentFragment();
-    var activeBtn = null;
 
     regions.forEach(function (region) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      var isActive = state.region === region;
-      btn.className = 'sg-pill' + (isActive ? ' is-active' : '');
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-
-      if (isActive) activeBtn = btn;
-
-      var count = getRegionCount(region);
-      btn.innerHTML =
-        '<span>' +
-        utils.escapeHtml(region) +
-        '</span><span class="sg-pill-count">' +
-        count +
-        '</span>';
-
-      btn.addEventListener('click', function () {
-        state.region = region;
-        if (region !== 'Antioquia') {
-          state.sede = 'Todas';
-        }
-        syncRegionToUrl();
-        renderAll({ centerRegion: true, preserveScroll: true });
-      });
-
-      frag.appendChild(btn);
+      var option = document.createElement('option');
+      option.value = region;
+      option.textContent =
+        (region === 'Todas' ? 'Todas las regiones' : region) +
+        ' (' +
+        getRegionCount(region) +
+        ')';
+      frag.appendChild(option);
     });
 
-    regionTabsEl.appendChild(frag);
-    if (preserveScroll && prevScroll) {
-      regionTabsEl.scrollLeft = prevScroll;
-    }
-    if (shouldCenterActive && activeBtn) {
-      centerActiveFilterButton(regionTabsEl, activeBtn);
-    }
+    regionSelectEl.appendChild(frag);
+    regionSelectEl.value = state.region;
   }
 
   function renderSedeChips(shouldCenterActive, preserveScroll) {
@@ -409,6 +383,7 @@
     state.query = '';
     searchInputEl.value = '';
     searchClearEl.hidden = true;
+    regionSelectEl.value = 'Todas';
     statusSelectEl.value = 'todos';
     syncRegionToUrl();
     renderAll({ preserveScroll: true });
@@ -459,6 +434,15 @@
       renderGrid();
     });
 
+    regionSelectEl.addEventListener('change', function () {
+      state.region = regionSelectEl.value;
+      if (state.region !== 'Antioquia') {
+        state.sede = 'Todas';
+      }
+      syncRegionToUrl();
+      renderAll({ preserveScroll: true });
+    });
+
     statusSelectEl.addEventListener('change', function () {
       state.status = statusSelectEl.value;
       renderGrid();
@@ -497,13 +481,14 @@
   function renderAll(options) {
     var opts = options || {};
     var preserveScroll = Boolean(opts.preserveScroll);
-    renderRegionTabs(Boolean(opts.centerRegion), preserveScroll);
+    regionSelectEl.value = state.region;
     renderSedeChips(Boolean(opts.centerSede), preserveScroll);
     renderGrid(Boolean(opts.initial));
   }
 
   utils.initMobileMenu();
   readRegionFromUrl();
+  populateRegionSelect();
   bindEvents();
   renderAll({ initial: true });
 })();
